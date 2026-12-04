@@ -6,7 +6,7 @@ RUN apt-get update \
     && apt-get -y install vim iptables build-essential wget git iputils-ping net-tools curl jq unzip kafkacat apt-transport-https socat software-properties-common lsb-release gettext-base
 
 ARG DOCKER_VER=29.7.1
-ARG GO_VER=1.26.3
+ARG GO_VER=1.26.10
 ARG VAULT_VER=1.20.4
 
 # install docker cli
