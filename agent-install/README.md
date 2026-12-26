@@ -1,7 +1,7 @@
 ---
 copyright: Contributors to the Open Horizon project
 years: 2019 - 2026
-lastupdated: 2026-10-23
+lastupdated: 2026-12-26
 title: Installing an agent on an edge device
 description: Instructions and flags used by the agent-install script
 parent: Edge node agents (anax)
@@ -53,7 +53,7 @@ The last step before installation is downloading the necessary packages if they 
 
 The script will download the package(s) from the location specified by `-i`. If it was set to `'css:'` (with or without a path appended) it will download the package(s) from the CSS on the management hub. If `https://github.com/open-horizon/anax/releases/<release>` was specified, it will get the specified package version(s) from the anax releases repo. If it was set to an APT repo, the script will add the key for the APT repository and install the package(s) using the APT repo. (Note: APT installs are only compatible with Ubuntu, Debian and Raspbian Linux installs.)
 
-On Ubuntu, Debian and Raspbian Linux, if the user spcified an APT repo, the package(s) will have already been installed using the APT repo. On all other Linux installs, the **horizon** and/or **horizon-cli** packages will be installed using the downloaded packages obtained from either the anax releases or the CSS.
+On Ubuntu, Debian and Raspbian Linux, if the user specified an APT repo, the package(s) will have already been installed using the APT repo. On all other Linux installs, the **horizon** and/or **horizon-cli** packages will be installed using the downloaded packages obtained from either the anax releases or the CSS.
 
 If the package(s) being installed are an older version than those currently installed, the script will prompt the user if they want to continue. If it is a batch install, the older version will not be installed unless `-f` was specified. If the package version is equal to the currently installed version, the script will show a warning and exit.
 

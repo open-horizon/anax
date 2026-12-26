@@ -3,7 +3,7 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Node management policies
 description: Automatic agent upgrade using policy based node management
-lastupdated: 2026-04-08
+lastupdated: 2026-12-26
 nav_order: 3
 parent: Upgrading agents automatically
 grand_parent: Edge node agents (anax)
