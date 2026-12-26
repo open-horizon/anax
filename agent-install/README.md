@@ -5,7 +5,7 @@ lastupdated: 2026-10-23
 title: Installing an agent on an edge device
 description: Instructions and flags used by the agent-install script
 parent: Edge node agents (anax)
-nav_order: 1
+nav_order: 2
 ---
 
 {:new_window: target="blank"}

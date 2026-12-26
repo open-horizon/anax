@@ -4,7 +4,7 @@ years: 2022 - 2026
 title: JSON representation of an NMP status
 description: JSON representation of an NMP status
 lastupdated: 2026-04-08
-nav_order: 4
+nav_order: 2
 parent: Upgrading agents automatically
 grand_parent: Edge node agents (anax)
 has_children: false

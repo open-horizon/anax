@@ -4,7 +4,7 @@ years: 2022 - 2026
 title: JSON representation of an upgrade manifest
 description: JSON representation of an upgrade manifest
 lastupdated: 2026-04-08
-nav_order: 3
+nav_order: 1
 parent: Upgrading agents automatically
 grand_parent: Edge node agents (anax)
 has_children: false
