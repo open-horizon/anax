@@ -3,8 +3,8 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: JSON representation of an upgrade manifest
 description: JSON representation of an upgrade manifest
-lastupdated: 2026-04-08
-nav_order: 3
+lastupdated: 2026-12-26
+nav_order: 1
 parent: Upgrading agents automatically
 grand_parent: Edge node agents (anax)
 has_children: false
@@ -50,7 +50,7 @@ Following are the fields in the JSON representation of a manifest:
 ## Example
 {: #manifest-example}
 
-The following is an example of a manifest json file. This would be a common case for a user who wants to upgrade Debian-based agents. In the `softwareUpgrade` section, the files include the agent-install.sh script and the {{site.data.keyword.horizon_agent}} software packages. The agent-install.sh script is not always necessary to include unless there was a change to the file.  The {{site.data.keyword.horizon_agent}} software package includes the `horizon` and `horizon-cli` packages for an amd64 Debian-based agent. The version is set to 2.30.0, which means that only this version will be searched for in the Management Hub. If this version does not exist for both files, then the upgrade job will fail, so it is important to make sure and run the `hzn nodemanagement agentfiles` set of commands to check filenames and versioning. Similarily, the `certificateUpgrade` and `configurationUpgrade` sections define the most common case for certificate and config upgrades. Typically, an agent will want to keep up-to-date with the latest cert and config so that it can connect to the Management Hub, but there are cases where the filename or version is different than what is displayed in the json example.
+The following is an example of a manifest json file. This would be a common case for a user who wants to upgrade Debian-based agents. In the `softwareUpgrade` section, the files include the agent-install.sh script and the {{site.data.keyword.horizon_agent}} software packages. The agent-install.sh script is not always necessary to include unless there was a change to the file.  The {{site.data.keyword.horizon_agent}} software package includes the `horizon` and `horizon-cli` packages for an amd64 Debian-based agent. The version is set to 2.30.0, which means that only this version will be searched for in the Management Hub. If this version does not exist for both files, then the upgrade job will fail, so it is important to make sure and run the `hzn nodemanagement agentfiles` set of commands to check filenames and versioning. Similarly, the `certificateUpgrade` and `configurationUpgrade` sections define the most common case for certificate and config upgrades. Typically, an agent will want to keep up-to-date with the latest cert and config so that it can connect to the Management Hub, but there are cases where the filename or version is different than what is displayed in the json example.
 
 ```json
 {

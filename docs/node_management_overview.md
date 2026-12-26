@@ -3,8 +3,8 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Using NMPs to upgrade agents automatically
 description: Automatic agent upgrade using policy based node management
-lastupdated: 2026-04-08
-nav_order: 1
+lastupdated: 2026-12-26
+nav_order: 4
 parent: Upgrading agents automatically
 grand_parent: Edge node agents (anax)
 has_children: false
