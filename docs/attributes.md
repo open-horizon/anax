@@ -3,7 +3,7 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Attributes for Horizon POST APIs
 description: Horizon Edge Services details
-lastupdated: 2026-04-08
+lastupdated: 2026-12-27
 nav_order: 2
 parent: API Reference
 grand_parent: Edge node agents (anax)
@@ -22,7 +22,7 @@ has_toc: false
 # {{site.data.keyword.horizon}} Attributes
 {: #attributes}
 
-This section contains the definition for each attribute that can be set on the [POST /attribute](./api.md#api-post--attribute) API or the [POST /service/config](./api.md#api-post--serviceconfig) API.
+This section contains the definition for each attribute that can be set on the [POST /attribute](./api.md#api-post-attribute) API or the [POST /service/config](./api.md#api-post-serviceconfig) API.
 Attributes are used to condition the behavior of the {{site.data.keyword.horizon_agent}} and services running on the agent.
 
 The body of the attribute section always follows this format:
