@@ -8,14 +8,6 @@ parent: Edge node agents (anax)
 nav_order: 1
 ---
 
-{:new_window: target="blank"}
-{:shortdesc: .shortdesc}
-{:screen: .screen}
-{:codeblock: .codeblock}
-{:pre: .pre}
-{:child: .link .ulchildlink}
-{:childlinks: .ullinks}
-
 # Installing an agent on an edge device
 
 ## Overview
@@ -101,7 +93,7 @@ Command line flags override the corresponding environment variables or config fi
 
 `-k <path>` - path to the agent-install.cfg file that contains the horizon defaults. Default: `./agent-install.cfg`
 
-`-i <path>` - path to the packages. Specify `css:` to get packages from the management hub MMS. Specify `https://github.com/open-horizon/anax/releases` to get latest packages from {{site.data.keyword.edge_notm}} `anax` github repository. Default: current directory
+`-i <path>` - path to the packages. Specify `css:` to get packages from the management hub MMS. Specify `https://github.com/open-horizon/anax/releases` to get latest packages from Open Horizon `anax` github repository. Default: current directory
 
 `-z <name>` - specifies the name of your agent installation tar file. Default is ./agent-install-files.tar.gz
 
@@ -129,7 +121,7 @@ Command line flags override the corresponding environment variables or config fi
 
 `-D <type>` - Node type of agent being installed: device, cluster. Default: device
 
-`-U <url>` - Internal url for edge cluster registry. If not specified, this script will auto-detect the value if it is a small, single-node cluster (e.g. k3s or microk8s). For use in {{site.data.keyword.open_shift_cp}}: image-registry.openshift-image-registry.svc:5000
+`-U <url>` - Internal url for edge cluster registry. If not specified, this script will auto-detect the value if it is a small, single-node cluster (e.g. k3s or microk8s). For use in OpenShift Container Platform: image-registry.openshift-image-registry.svc:5000
 
 `-l` - logging verbosity level (0: silent, 1: critical, 2: error, 3: warning, 4: info, 5: debug), the default is (3: warning)
 

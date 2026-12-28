@@ -7,20 +7,9 @@ lastupdated: 2026-04-08
 nav_order: 5
 parent: Configuring policies
 grand_parent: Edge node agents (anax)
-has_children: false
-has_toc: false
 ---
 
-{:new_window: target="blank"}
-{:shortdesc: .shortdesc}
-{:screen: .screen}
-{:codeblock: .codeblock}
-{:pre: .pre}
-{:child: .link .ulchildlink}
-{:childlinks: .ullinks}
-
 # Node policy
-{: #node-policy}
 
 Every registered node has a node policy. It consists of [built-in node properties](./built_in_policy.md) which are read-only as well as properties and constraints which can be set by the node owner. Node policies have several sections with repeated fields. This is due to the dual function served by node policies. Firstly, the deployment and top-level sections of node policies are used by agbots to determine service deployment on the nodes. For more information, refer to the node [policy](./policy.md) documentation. Secondly, the management and top-level node policy sections are used by the nodes to determine what node management policies they should execute. For more information, refer to the [node management policy](./node_management_policy.md) documentation. The command `hzn policy new` will return an empty node policy with comments on how to fill it out.
 
@@ -65,4 +54,3 @@ The following is an example of a node policy.
   }
 }
 ```
-{: codeblock}

@@ -7,20 +7,9 @@ lastupdated: 2026-04-08
 nav_order: 3
 parent: Configuring policies
 grand_parent: Edge node agents (anax)
-has_children: false
-has_toc: false
 ---
 
-{:new_window: target="blank"}
-{:shortdesc: .shortdesc}
-{:screen: .screen}
-{:codeblock: .codeblock}
-{:pre: .pre}
-{:child: .link .ulchildlink}
-{:childlinks: .ullinks}
-
 # Policy properties
-{: #builtin}
 
 Built-in property names can be used in policies.
 See [Properties and Constraints](./properties_and_constraints.md) for an explanation of properties and constraints in general.
@@ -28,7 +17,6 @@ For the node properties, the agent will introspect the node for the values of th
 The user-defined policies (deployment policy, model policy, service policy) need to add constraints on these properties if needed.
 
 ## Built-in properties
-{: #builtin-props}
 
 ### Built-in node policy properties
 
@@ -44,7 +32,6 @@ The user-defined policies (deployment policy, model policy, service policy) need
 | openhorizon.kubernetesNamespaceScoped| If the cluster agent is with namespace scope | `boolean` |
 | openhorizon.operatingSystem | the operating system the agent is running on. If the agent is containerized, this will be the host os | `string` for example ubuntu |
 | openhorizon.containerized | this indicates if the agent is running in a container or natively | `boolean` |
-{: caption="Table 1. {{site.data.keyword.edge_notm}} built-in node properties" caption-side="top"}
 
 **Note: Provided properties (except for allowPrivileged) are read-only; the system ignores node policy updates and built-in properties changes.
 
@@ -58,4 +45,3 @@ The user-defined policies (deployment policy, model policy, service policy) need
 | openhorizon.service.version | the version of a service using the same semantic version syntax (comes from `version` field of service definition) | `string` for example 1.1.1 |
 | openhorizon.service.arch | the hardware architecture of the node this service can run on (comes from `arch` field of service definition) | `string` for example amd64 |
 | openhorizon.allowPrivileged | does the service use workloads that require privileged mode or net==host to run. Can be set by user. It is an error to set it to false if service introspection indicates that the service uses privileged features. (comes from `deployment.services.someServiceName.privileged` field of service definition) | `boolean` |
-{: caption="Table 2. {{site.data.keyword.edge_notm}} built-in service properties" caption-side="top"}

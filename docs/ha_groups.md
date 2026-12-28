@@ -7,20 +7,9 @@ lastupdated: 2026-04-08
 nav_order: 1
 parent: Advanced features
 grand_parent: Edge node agents (anax)
-has_children: false
-has_toc: false
 ---
 
-{:new_window: target="blank"}
-{:shortdesc: .shortdesc}
-{:screen: .screen}
-{:codeblock: .codeblock}
-{:pre: .pre}
-{:child: .link .ulchildlink}
-{:childlinks: .ullinks}
-
 # High availability node groups
-{: #ha-node-groups}
 
 ## Overview
 
@@ -33,7 +22,6 @@ High availability (HA) node groups allow an administrator or node owner to group
    ```bash
    hzn exchange hagroup new
    ```
-   {: codeblock}
 
 2. Copy the output to a file and fill in the required fields.  In this example, `new-hagroup.json`
 
@@ -47,14 +35,12 @@ High availability (HA) node groups allow an administrator or node owner to group
      ]
    }
    ```
-   {: codeblock}
 
 3. Create the group in the exchange:
 
    ```bash
    hzn exchange hagroup add --json-file <new-hagroup.json>
    ```
-   {: codeblock}
 
 While any user can create an HA group, only org administrators or the node's owner can add a node to a group. HA groups become effective as soon as the group is created in the exchange.
 
@@ -65,7 +51,6 @@ To list the nodes in a HA group run:
 ```bash
 hzn exchange hagroup list <group-name>
 ```
-{: codeblock}
 
 ## Adding nodes to a HA group
 
@@ -78,7 +63,6 @@ After the HA group exists in the exchange, nodes can be added to it in several w
   ```bash
   hzn exchange hagroup member add <group name> --node=NODE
   ```
-  {: codeblock}
 
   where `NODE` is the node id of the node to add.
 
@@ -87,7 +71,6 @@ Additionally, the HA group template used to originally create the group can be u
 ```bash
  hzn exchange hagroup add --json-file new-hagroup.json
 ```
-{: codeblock}
 
 **Note**: If a node is already in an HA group, it must be removed from the group before it can be added to another.
 
@@ -98,14 +81,12 @@ Remove nodes from an HA group with this command:
 ```bash
 hzn exchange hagroup member remove <group name> --node=NODE
 ```
-{: codeblock}
 
 Lastly, to remove the entire HA group from the exchange:
 
 ```bash
 hzn exchange hagroup remove <group name>
 ```
-{: codeblock}
 
 ## Limitations
 

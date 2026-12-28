@@ -6,8 +6,6 @@ description: Upgrading agents automatically
 lastupdated: 2026-10-22
 nav_order: 8
 parent: Edge node agents (anax)
-has_children: true
-has_toc: false
 ---
 
 # Upgrading agents automatically

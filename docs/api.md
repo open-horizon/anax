@@ -7,29 +7,17 @@ lastupdated: 2026-04-08
 nav_order: 1
 parent: API Reference
 grand_parent: Edge node agents (anax)
-has_children: false
-has_toc: false
 ---
 
-{:new_window: target="blank"}
-{:shortdesc: .shortdesc}
-{:screen: .screen}
-{:codeblock: .codeblock}
-{:pre: .pre}
-{:child: .link .ulchildlink}
-{:childlinks: .ullinks}
+# Horizon APIs
 
-# {{site.data.keyword.horizon}} APIs
-{: #agent-apis}
-
-This document contains the {{site.data.keyword.horizon}} REST APIs for the {{site.data.keyword.horizon}} agent running on an edge node. The output of the APIs is in JSON compact format. To get a better view, you can use the JSONView extension in your web browser or use the `jq` command from the command line interface. For example:
+This document contains the Horizon REST APIs for the Horizon agent running on an edge node. The output of the APIs is in JSON compact format. To get a better view, you can use the JSONView extension in your web browser or use the `jq` command from the command line interface. For example:
 
 ```bash
 curl -s http://<ip>/status | jq '.'
 ```
-{: codeblock}
 
-## 1. {{site.data.keyword.horizon}} Agent
+## 1. Horizon Agent
 
 ### **API:** GET /status
 
@@ -52,15 +40,14 @@ body:
 | name | subfield | type | description |
 | ---- | ---- |----| ---------------- |
 | configuration||json| the configuration data. |
-| |exchange_api| string | the url for the exchange being used by the {{site.data.keyword.horizon}} agent. |
+| |exchange_api| string | the url for the exchange being used by the Horizon agent. |
 | |exchange_version | string | the current version of the exchange being used. |
 | |required_minimum_exchange_version | string | the required minimum version for the exchange. |
-| |preferred_exchange_version | string | the preferred version for the exchange in order to use all the {{site.data.keyword.horizon}} functions. |
+| |preferred_exchange_version | string | the preferred version for the exchange in order to use all the Horizon functions. |
 | |mms_api| string | the url for the model management system. |
 | |architecture | string | the hardware architecture of the node as returned from the Go language API runtime.GOARCH. |
 | |horizon_version | string | The current version of the horiozn running on this node. |
 | connectivity || json | whether or not the node has network connectivity with some remote sites. |
-{: caption="Table 1. GET /status JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -79,13 +66,12 @@ curl -s http://localhost:8510/status | jq '.'
   "liveHealth": null
 }
 ```
-{: codeblock}
 
 ### **API:** GET /status/workers
 
 ---
 
-Get the current {{site.data.keyword.horizon}} agent worker status and the status trasition logs.
+Get the current Horizon agent worker status and the status trasition logs.
 
 #### Parameters
 
@@ -106,7 +92,6 @@ body:
 | | status | string | the status of the worker. The valid values are: added, started, initialized, initialization failed, terminating, terminated. |
 | | subworker_status | json | the name and the status of the subworkers that are created by this worker. |
 | worker_status_log | | string array |  the history of the worker status changes. |
-{: caption="Table 2. GET /status/workers JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -193,7 +178,6 @@ curl -s  http://localhost:8510/status/workers | jq
   ]
 }
 ```
-{: codeblock}
 
 ## 2. Node
 
@@ -201,7 +185,7 @@ curl -s  http://localhost:8510/status/workers | jq
 
 ---
 
-Get the {{site.data.keyword.horizon}} platform configuration of the {{site.data.keyword.horizon}} agent. The configuration includes the agent's exchange id, organization, configuration state, and whether or not the agent is using a pattern configuration.
+Get the Horizon platform configuration of the Horizon agent. The configuration includes the agent's exchange id, organization, configuration state, and whether or not the agent is using a pattern configuration.
 
 #### Parameters
 
@@ -226,7 +210,6 @@ body:
 | token_last_valid_time | uint64 | the time stamp when the agent's token was last valid. |
 | ha_group | string | the name of the HA group that node is in. |
 | configstate | json | the current configuration state of the agent. It contains the state and the last_update_time. The valid values for the state are "configuring", "configured", "unconfiguring", and "unconfigured". |
-{: caption="Table 3. GET /node JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -247,13 +230,12 @@ curl -s http://localhost:8510/node | jq '.'
   }
 }
 ```
-{: codeblock}
 
 ### **API:** POST /node
 
 ---
 
-Configure the {{site.data.keyword.horizon}} agent. This API assumes that the agent's node has already been registered in the exchange. The configstate of the agent is changed to "configuring" after calling this API.
+Configure the Horizon agent. This API assumes that the agent's node has already been registered in the exchange. The configstate of the agent is changed to "configuring" after calling this API.
 
 #### Parameters
 
@@ -266,7 +248,6 @@ body:
 | organization | string | the agent's organization. |
 | pattern | string | the pattern that will be deployed on the node. |
 | name | string | the user readable name for the agent. |
-{: caption="Table 4. POST /node JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -285,7 +266,6 @@ curl -s -w "%{http_code}" -X POST -H 'Content-Type: application/json'  -d '{
       "token": "dfjskjdsfkj"
     }'  http://localhost:8510/node
 ```
-{: codeblock}
 
 ### **API:** PATCH /node
 
@@ -301,7 +281,6 @@ body:
 | ---- | ---- | ---------------- |
 | id   | string | the agent's unique exchange id. |
 | token | string | the agent's authentication token for the exchange. |
-{: caption="Table 5. PATCH /node JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -318,7 +297,6 @@ curl -s -w "%{http_code}" -X PATCH -H 'Content-Type: application/json'  -d '{
     }'  http://localhost:8510/node
 
 ```
-{: codeblock}
 
 ### **API:** DELETE /node
 
@@ -333,7 +311,6 @@ Unconfigure the agent so that it can be re-configured. All agreements are cancel
 | block | bool | If true (the default), the API blocks until the agent is quiesced. If false, the caller will get control back quickly while the quiesce happens in the background. While this is occurring, the caller should invoke GET /node until they receive an HTTP status 404. |
 | removeNode | bool | If true, the node’s entry in the exchange is also deleted, instead of just being cleared. The default is false. |
 | deepClean | bool | If true, all the history of the previous registration will be removed. The default is false. |
-{: caption="Table 6. DELETE /node JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -350,7 +327,6 @@ none
 ```bash
 curl -s -w "%{http_code}" -X DELETE "http://localhost:8510/node?block=true&removeNode=false"
 ```
-{: codeblock}
 
 ### **API:** GET /node/configstate
 
@@ -374,7 +350,6 @@ body:
 | ---- | ---- | ---------------- |
 | state   | string | Current configuration state of the agent. Valid values are "configuring", "configured", "unconfiguring", and "unconfigured". |
 | last_update_time | uint64 | timestamp when the state was last updated. |
-{: caption="Table 7. GET /node/configstate JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -385,7 +360,6 @@ curl -s http://localhost:8510/node/configstate | jq '.'
   "last_update_time": 1510174292
 }
 ```
-{: codeblock}
 
 ### **API:** PUT /node/configstate
 
@@ -400,7 +374,6 @@ body:
 | name | type | description |
 | ---- | ---- | ---------------- |
 | state  | string | the agent configuration state. The valid values are "configuring" and "configured". |
-{: caption="Table 8. PUT /node/configstate JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -419,7 +392,6 @@ curl -s -w "%{http_code}" -X PUT -H 'Content-Type: application/json'  -d '{
        "state": "configured"
     }'  http://localhost:8510/node/configstate
 ```
-{: codeblock}
 
 ## 3. Attributes
 
@@ -444,7 +416,6 @@ body:
 | name | type | description |
 | ---- | ---- | ---------------- |
 | attributes | array | an array of all the attributes for all the services. The fields of an attribute are defined in the following. |
-{: caption="Table 9. GET /attribute JSON response fields" caption-side="top"}
 
 attribute
 
@@ -457,7 +428,6 @@ attribute
 | host_only | bool | whether or not the attribute will be passed to the service containers. |
 | service_specs | array of json | an array of service organization and url. It applies to all services if it is empty. It is only required for the following attributes:  MeteringAttributes, AgreementProtocolAttributes, UserInputAttributes. |
 | mappings | map | a list of key value pairs. |
-{: caption="Table 10. GET /attribute JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -488,7 +458,6 @@ curl -s http://localhost:8510/attribute | jq '.'
   ]
 }
 ```
-{: codeblock}
 
 ### **API:** POST /attribute
 
@@ -503,7 +472,6 @@ body:
 | name | type | description |
 | ---- | ---- | ---------------- |
 | attribute | json | Please refer to [Attribute Definitions](./attributes.md) for a description of all attributes. |
-{: caption="Table 11. POST /attribute JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -535,7 +503,6 @@ curl -s -w "%{http_code}" -X POST -H 'Content-Type: application/json' -d '{
   }
 }'  http://localhost:8510/attribute
 ```
-{: codeblock}
 
 ### **API:** GET /attribute/{id}
 
@@ -564,7 +531,6 @@ body:
 | host_only | bool | whether or not the attribute will be passed to the service containers. |
 | service_specs | array of json | an array of service organization and url. It applies to all services if it is empty. It is only required for the following attributes:  MeteringAttributes, AgreementProtocolAttributes, UserInputAttributes. |
 | mappings | map | a list of key value pairs. |
-{: caption="Table 12. GET /attribute/\{id\} JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -599,7 +565,6 @@ curl -s -w "%{http_code}" http://localhost:8510/attribute/0d5762bf-67a6-49ff-8ff
 }
 200
 ```
-{: codeblock}
 
 ### **API:** PUT, PATCH /attribute/{id}
 
@@ -614,7 +579,6 @@ body:
 | name | type | description |
 | ---- | ---- | ---------------- |
 | attribute | json | Please refer to the response body for the GET /attribute/{id} api for the fields of an attribute. |
-{: caption="Table 13. PUT /attribute/\{id\} JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -627,7 +591,6 @@ body:
 | name | type | description |
 | ---- | ---- | ---------------- |
 | attribute | json | Please refer to the response body for the GET /attribute/{id} api for the fields of an attribute. |
-{: caption="Table 14. POST /attribute/\{id\} JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -649,7 +612,6 @@ curl -s -w "%{http_code}" -X PUT -d '{
       }
     }' http://localhost:8510/attribute/0d5762bf-67a6-49ff-8ff9-c0fd32a8699f | jq '.'
 ```
-{: codeblock}
 
 ### **API:** DELETE /attribute/{id}
 
@@ -672,14 +634,12 @@ body:
 | name | type | description |
 | ---- | ---- | ---------------- |
 | attribute | json | Please refer to the response body for the GET /attribute/{id} api for the fields of an attribute. |
-{: caption="Table 15. DELETE /attribute/\{id\} JSON response fields" caption-side="top"}
 
 #### Example
 
 ```bash
 curl -s -w "%{http_code}" -X DELETE http://localhost:8510/attribute/0d5762bf-67a6-49ff-8ff9-c0fd32a8699f | jq '.'
 ```
-{: codeblock}
 
 ## 4. Service
 
@@ -710,7 +670,6 @@ body:
 | instances | | json | the instances of all the running services. It contains the information about the running service containers. |
 | | active | array of json | an array of service instances that are active. Please refer to the following table for the fields of a service instance object. |
 | | archived | array of json | an array of service instances that are archived. Please refer to the following table for the fields of a service instance object. |
-{: caption="Table 16. GET /service JSON response fields" caption-side="top"}
 
 service configuration:
 
@@ -720,12 +679,11 @@ service configuration:
 | sensor_org | | string | the organization of the service. |
 | sensor_version | | string | the version of the service. |
 | auto_upgrade | | boolean | if the service should be automatically upgraded when a new version becomes available. |
-| active_upgrade | | boolean | if the {{site.data.keyword.horizon}} agent should actively terminate agreements when new versions become available (active) or wait for all the associated agreements terminated before making upgrade. |
+| active_upgrade | | boolean | if the Horizon agent should actively terminate agreements when new versions become available (active) or wait for all the associated agreements terminated before making upgrade. |
 | attributes  | | array of json | an array of attributes that are associated with the service. |
 | | meta | json | the meta data for an attribute. It includes id, type, lable etc. |
 | | {key1} | string | key value pairs to be used to configure the service. |
 | | {key2} | string | key value pairs to be used to configure the service. |
-{: caption="Table 17. GET /service configuration JSON response fields" caption-side="top"}
 
 service definition:
 
@@ -758,7 +716,7 @@ service definition:
 | name | | string | the name of the service. |
 | requested_arch | | string | the architecture from user input or from a service that refrences this service. It can be a synonym of the node architecture. |
 | auto_upgrade | | boolean | if the service should be automatically upgraded when a new version becomes available. |
-| active_upgrade | | boolean | if the {{site.data.keyword.horizon}} agent should actively terminate agreements when new versions become available (active) or wait for all the associated agreements terminated before making upgrade. |
+| active_upgrade | | boolean | if the Horizon agent should actively terminate agreements when new versions become available (active) or wait for all the associated agreements terminated before making upgrade. |
 | upgrade_start_time | | uint64 | the time when the service upgrade is started. |
 | upgrade_ms_unregistered_time | | uint64 |  the time when the service is unregistered during the upgrade process. |
 | upgrade_agreements_cleared_time | | uint64 | the time when all the associated agreements are cleared during the upgrade process. |
@@ -769,7 +727,6 @@ service definition:
 | upgrade_failure_description | | sting | the description for the service upgrade failure. |
 | upgrade_new_ms_id | | string | the record_id of the new service that this service is upgrading to. |
 | metadata_hash | | string | the hash for the service defined in the exchange. |
-{: caption="Table 18. GET /service definition JSON response fields" caption-side="top"}
 
 service instance:
 
@@ -798,7 +755,6 @@ service instance:
 | current_retry_count | | uint | the current retry count. |
 | retry_start_time | | uint64 | the time when the service retry is started. |
 | containers | | json | the info for the running docker containers for this service. |
-{: caption="Table 19. GET /service instance JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -842,7 +798,6 @@ curl http://localhost:8510/service | jq '.config'
   ...
 ]
 ```
-{: codeblock}
 
 ```bash
 curl http://localhost:8510/service | jq '.definitions.active'
@@ -906,7 +861,6 @@ curl http://localhost:8510/service | jq '.definitions.active'
   ...
 ]
 ```
-{: codeblock}
 
 ```bash
 curl http://localhost:8510/service | jq '.instances.active'
@@ -992,7 +946,6 @@ curl http://localhost:8510/service | jq '.instances.active'
   ...
 ]
 ```
-{: codeblock}
 
 ### **API:** GET  /service/config
 
@@ -1055,7 +1008,6 @@ curl http://localhost:8510/service/config | jq
   ...
 ]
 ```
-{: codeblock}
 
 ### **API:** POST /service/config
 
@@ -1075,14 +1027,13 @@ body:
 | arch | | string | architecture of the service to be configured, could be a synonym. The default is the current node architecture. |
 | versionRange | | string | the version range of the service that the configuration applies to. The versionRange is in OSGI version format. The default is [0.0.0,INFINITY) |
 | auto_upgrade | | boolean | whether the service should be automatically upgraded or not when a new version becomes available. The default is true. |
-| active_upgrade | | boolean | whether the {{site.data.keyword.horizon}} agent should actively terminate agreements or not when new versions become available (active) or wait for all the associated agreements terminated before making upgrade. The default is false. |
+| active_upgrade | | boolean | whether the Horizon agent should actively terminate agreements or not when new versions become available (active) or wait for all the associated agreements terminated before making upgrade. The default is false. |
 | attributes  | | array of json | an array of attributes that will be applied to the the service. |
 | | type | string | the type of the attribute. Most commonly used type is UserInputAttributes. |
 | | label | string | a short description for this configuration. |
 | | publishable| bool | whether the attribute can be made public or not. |
 | | host_only | bool | whether or not the attribute will be passed to the service containers. |
 | | mappings | json | a list of name and value pairs of configuration data for the service. |
-{: caption="Table 20. POST /service/config JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -1120,7 +1071,6 @@ EOF
 
 echo "$nsconfig" | curl -sS -X POST -H "Content-Type: application/json" --data @- http://localhost:8510/service/config
 ```
-{: codeblock}
 
 ### **API:** GET  /service/configstate
 
@@ -1146,7 +1096,6 @@ body:
 | | url | string | the url for the service. |
 | | org | string | the organization for the service. |
 | | configstate | string | the current configuration state for the service. The valid values are "active" and "suspended". |
-{: caption="Table 21. GET /service/configstate JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -1168,7 +1117,6 @@ curl http://localhost:8510/service/configstate | jq
   ]
 }
 ```
-{: codeblock}
 
 ### **API:** POST /service/configstate
 
@@ -1185,7 +1133,6 @@ body:
 | url | string | the url of the service to be configured. If it is an empty string and the org is also an empty string, the new configuration state will apply to all the services. If it is an empty string and the org is not an empty string, the new configuration state will apply to all the services within the organization. |
 | org | string | the organization of the service to be configured. |
 | configstate | string | the new configuration state for the service. |
-{: caption="Table 22. POST /service/configstate JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -1198,7 +1145,6 @@ code:
 ```bash
 curl -sS -X POST -H "Content-Type: application/json" --data '{"url": "myservice", "org": "myorg", "configstate": "suspended"}' http://localhost:8510/service/configstate
 ```
-{: codeblock}
 
 ### **API:** GET  /service/policy
 
@@ -1225,7 +1171,6 @@ body:
 | | apiSpec | array | an array of api specifications. Each one includes a URL pointing to the definition of the API spec, the version of the API spec in OSGI version format, the organization that implements the API spec, whether or not exclusive access to this API spec is required and the hardware architecture of the API spec implementation. |
 | | properties | array | an array of name value pairs that the current party have. |
 | | agreementProtocols | array | an array of agreement protocols. Each one includes the name of the agreement protocol. |
-{: caption="Table 23. GET /service/policy JSON response fields" caption-side="top"}
 
 Note: The policy also contains other fields that are unused and therefore not documented.
 
@@ -1268,7 +1213,6 @@ curl http://localhost:8510/service/policy | jq '.'
   ...
 ]
 ```
-{: codeblock}
 
 ## 5. Agreement
 
@@ -1311,7 +1255,7 @@ body:
 | agreement_execution_start_time | | uint64 | the time when the agent starts running the workloads. |
 | agreement_data_received_time | | uint64 | the time when the agbot has verified that data was received from the workload. |
 | agreement_terminated_time| | uint64 | the time when the agreement is terminated. |
-| agreement_force_terminated_time| | uint64 | the time when the agreement is forced to be terminated by the {{site.data.keyword.horizon}} agent initialization process. |
+| agreement_force_terminated_time| | uint64 | the time when the agreement is forced to be terminated by the Horizon agent initialization process. |
 | terminated_reason| | uint64 | the reason code for the agreement termination. |
 | terminated_description | | string | the description of the agreement termination. |
 | agreement_protocol_terminated_time | | uint64 | the time when the agreement protocol terminated. |
@@ -1328,7 +1272,6 @@ body:
 | | org | json | the organization of the service. |
 | | version | json | the version of the service. |
 | | arch | json | the architecture of the edge node the service can run on. |
-{: caption="Table 24. GET /agreement JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -1424,7 +1367,6 @@ curl -s http://localhost:8510/agreement | jq '.'
   }
 }
 ```
-{: codeblock}
 
 ### **API:** DELETE  /agreement/{id}
 
@@ -1437,7 +1379,6 @@ Delete an agreement. The agbot will start a new agreement negotiation with the a
 | name | type | description |
 | ---- | ---- | ---------------- |
 | id   | string | the id of the agreement to be deleted. |
-{: caption="Table 25. DELETE /agreement/\{id\} JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -1455,7 +1396,6 @@ none
 ```bash
 curl -X DELETE -s http://localhost:8510/agreement/a70042dd17d2c18fa0c9f354bf1b560061d024895cadd2162a0768687ed55533
 ```
-{: codeblock}
 
 ## 6. Trusted Certs for Service Image Verification
 
@@ -1470,7 +1410,6 @@ Get the user stored x509 certificates for service container image verification.
 | name | type | description |
 | -----| ---- | ---------------- |
 | (query) verbose | string | (optional) parameter expands output type to include more detail about trusted certificates. Note, bare RSA PSS public keys (if trusted) are not included in detail output. |
-{: caption="Table 26. POST /service/config JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -1483,7 +1422,6 @@ body:
 | name | type | description |
 | ---- | ---- | ---------------- |
 | pem  | json | an array of x509 certs or public keys (if the 'verbose' query param is not supplied) that are trusted by the agent. A cert can be trusted using the PUT method in an HTTP request to the trust/ path). |
-{: caption="Table 27. GET /trust JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -1496,7 +1434,6 @@ curl -s http://localhost:8510/trust | jq  '.'
   ]
 }
 ```
-{: codeblock}
 
 Verbose output:
 
@@ -1521,7 +1458,6 @@ curl -s 'http://localhost:8510/trust?verbose=true' | jq  '.'
   ]
 }
 ```
-{: codeblock}
 
 Retrieve RSA PSS public key from a particular enclosing x509 certificate suitable for shell redirection to a .pem file:
 
@@ -1542,7 +1478,6 @@ swRnEsXZy1Ssvmi9myJrKWc8GrkhotweVkAyAJFHJjusIR8Wm8lusZB2IFxwiuFI
 NzGgG2JMPK4=
 -----END CERTIFICATE-----
 ```
-{: codeblock}
 
 ### **API:** GET  /trust/{filename}
 
@@ -1555,7 +1490,6 @@ Get the content of a trusted x509 cert from a file that has been previously stor
 | name | type | description |
 | -----| ---- | ---------------- |
 | filename | string | the name of the x509 cert file to retrieve. |
-{: caption="Table 28. GET /trust/\{filename\} JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -1572,7 +1506,6 @@ The contents of the requested file.
 ```bash
 curl -s http://localhost:8510/trust/Horizon-2111fe38d0aad1887dec4e1b7fb5e083fde3a393-public.pem > Horizon-2111fe38d0aad1887dec4e1b7fb5e083fde3a393-public.pem
 ```
-{: codeblock}
 
 ### **API:** PUT  /trust/{filename}
 
@@ -1585,7 +1518,6 @@ Trust an x509 cert; used in service container image verification.
 | name | type | description |
 | ---- | ---- | ---------------- |
 | filename | string | the name of the x509 cert file to upload. |
-{: caption="Table 29. PUT /trust/\{filename\} JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -1602,7 +1534,6 @@ none
 ```bash
 curl -T ~/.rsapsstool/keypairs/SomeOrg-6458f6e1efcbe13d5c567bd7c815ecfd0ea5459f-public.pem http://localhost:8510/trust/SomeOrg-6458f6e1efcbe13d5c567bd7c815ecfd0ea5459f-public.pem
 ```
-{: codeblock}
 
 ### **API:** DELETE  /trust/{filename}
 
@@ -1615,7 +1546,6 @@ Delete an x509 cert from the agent; this is a revocation of trust for a particul
 | name | type | description |
 | ---- | ---- | ---------------- |
 | filename | string | the name of the x509 cert file to remove. |
-{: caption="Table 30. DELETE /trust/\{filename\} JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -1632,7 +1562,6 @@ none
 ```bash
 curl -s -X DELETE http://localhost:8510/trust/SomeOrg-6458f6e1efcbe13d5c567bd7c815ecfd0ea5459f-public.pem
 ```
-{: codeblock}
 
 ## 7. Event Log
 
@@ -1640,7 +1569,7 @@ curl -s -X DELETE http://localhost:8510/trust/SomeOrg-6458f6e1efcbe13d5c567bd7c8
 
 ---
 
-Get event logs for the {{site.data.keyword.horizon}} agent for the current registration. It supports selection strings. The selections can be made against the attributes.
+Get event logs for the Horizon agent for the current registration. It supports selection strings. The selections can be made against the attributes.
 
 #### Parameters
 
@@ -1663,7 +1592,6 @@ body:
 | event_code | string| an event code that can be used by programs. |
 | source_type | string | the source for the event. It can be 'agreement', 'service', 'exchange', 'node' etc. |
 | event_source | json | a structure that holds the event source object. |
-{: caption="Table 31. GET /eventlog JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -1725,7 +1653,6 @@ curl -s http://localhost:8510/eventlog | jq '.'
   ....
 ]
 ```
-{: codeblock}
 
 ```bash
 curl -s http://localhost:8510/eventlog?source_type=node&message=~Complete | jq '.'
@@ -1746,13 +1673,12 @@ curl -s http://localhost:8510/eventlog?source_type=node&message=~Complete | jq '
   }
 ]
 ```
-{: codeblock}
 
 ### **API:** GET  /eventlog/all
 
 ---
 
-Get all the event logs including the previous regstrations for the {{site.data.keyword.horizon}} agent. It supports selection strings. The selections can be made against the attributes.
+Get all the event logs including the previous regstrations for the Horizon agent. It supports selection strings. The selections can be made against the attributes.
 
 #### Parameters
 
@@ -1775,7 +1701,6 @@ body:
 | event_code | string| an event code that can be used by programs. |
 | source_type | string | the source for the event. It can be 'agreement', 'service', 'exchange', 'node' etc. |
 | event_source | json | a structure that holds the event source object. |
-{: caption="Table 32. GET /eventlog/all JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -1812,7 +1737,6 @@ curl -s http://localhost:8510/eventlog/all | jq '.'
   },
   ....
 ```
-{: codeblock}
 
 ## 8. Node User Input
 
@@ -1841,7 +1765,6 @@ body:
 | serviceArch | string | the architecture of the service. |
 | serviceVersionRange | string | the version range of the service that the configuration applies to. The serviceVersionRange is in OSGI version format. The default is [0.0.0,INFINITY). |
 | inputs | json| an array of name and value pairs where the name is the variable name and the value is the variable value for service configuration. |
-{: caption="Table 33. GET /node/userinput JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -1878,7 +1801,6 @@ curl -s http://localhost:8510/node/userinput | jq
   }
 ]
 ```
-{: codeblock}
 
 ### **API:** POST  /node/userinput
 
@@ -1899,7 +1821,6 @@ The body is an array of the following:
 | serviceArch | string | the architecture of the service. |
 | serviceVersionRange | string | the version range of the service that the configuration applies to. The serviceVersionRange is in OSGI version format. The default is [0.0.0,INFINITY). |
 | inputs | json | an array of name and value pairs where the name is the variable name and the value is the variable value for service configuration. |
-{: caption="Table 34. POST /node/userinput JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -1925,7 +1846,6 @@ curl -s -w "%{http_code}" -X POST -H 'Content-Type: application/json'  -d '[
   }
 ]'  http://localhost:8510/node/userinput | jq '.'
 ```
-{: codeblock}
 
 ### **API:** PATCH  /node/userinput
 
@@ -1946,7 +1866,6 @@ The body is an array of the following:
 | serviceArch | string | the architecture of the service. |
 | serviceVersionRange | string | the version range of the service that the configuration applies to. The serviceVersionRange is in OSGI version format. The default is [0.0.0,INFINITY). |
 | inputs | json | an array of name and value pairs where the name is the variable name and the value is the variable value for service configuration. |
-{: caption="Table 35. PUT /node/userinput JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -1972,7 +1891,6 @@ curl -s -w "%{http_code}" -X PATCH -H 'Content-Type: application/json'  -d '[
   }
 ]'  http://localhost:8510/node/userinput | jq '.'
 ```
-{: codeblock}
 
 ### **API:** DELETE  /node/usrinput
 
@@ -2000,7 +1918,6 @@ none
 curl -s -w "%{http_code}" -X DELETE "http://localhost:8510/node/userinput" | jq '.'
 204
 ```
-{: codeblock}
 
 ## 9. Node Policy
 
@@ -2026,7 +1943,6 @@ body:
 | ---- | ---- | ---------------- |
 | properties | array | an array of the name-value pairs to describe the policy properties. |
 | constraints | string | an array of constraint expressions of the form \<property name\> \<operator\> \<property value\>, separated by boolean operators AND (&&) or OR (\|\|). |
-{: caption="Table 36. GET /node/policy JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -2069,7 +1985,6 @@ curl -s http://localhost:8510/node/policy | jq '.'
   ]
 }
 ```
-{: codeblock}
 
 ### **API:** POST  /node/policy
 
@@ -2087,7 +2002,6 @@ The body is an array of the following:
 | ---- | ---- | ---------------- |
 | properties | array | an array of the name-value pairs to describe the policy properties. |
 | constraints | string | an array of constraint expressions of the form \<property name\> \<operator\> \<property value\>, separated by boolean operators AND (&&) or OR (\|\|). |
-{: caption="Table 37. POST /node/policy JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -2115,7 +2029,6 @@ curl -s -w "%{http_code}" -X POST -H 'Content-Type: application/json'  -d '{
   ]
 }'  http://localhost:8510/node/policy  | jq '.'
 ```
-{: codeblock}
 
 ### **API:** PATCH  /node/policy
 
@@ -2133,7 +2046,6 @@ The body is an array of the following:
 | ---- | ---- | ---------------- |
 | properties | array | an array of the name-value pairs to describe the policy properties. |
 | constraints | string | an array of constraint expressions of the form \<property name\> \<operator\> \<property value\>, separated by boolean operators AND (&&) or OR (\|\|). |
-{: caption="Table 38. PATCH /node/policy JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -2151,7 +2063,6 @@ curl -s -w "%{http_code}" -X PATCH -H 'Content-Type: application/json'  -d '{
   ]
 }'  http://localhost:8510/node/policy | jq '.'
 ```
-{: codeblock}
 
 ### **API:** DELETE  /node/policy
 
@@ -2179,7 +2090,6 @@ none
 curl -s -w "%{http_code}" -X DELETE "http://localhost:8510/node/policy" | jq '.'
 204
 ```
-{: codeblock}
 
 ## 10. Node Management
 
@@ -2195,7 +2105,6 @@ Get the status object of the next scheduled node management job. A node manageme
 | ---- | ---- | ---------------- |
 | type | string | the type of job to query. Currently, the only type of job is "agentUpgrade" for agent auto upgrade jobs. If this filter is omitted, all statuses will be queried regardless of type. |
 | ready | boolean | if true, only statuses that are in the "downloaded" state (upgrade packages have been downloaded to the node) will be queried. If false, only statuses that are in the "waiting" state (upgrade packages have **not** been downloaded to the node) will be queried. If this filter is omitted, all statuses will be queried regardless of state. |
-{: caption="Table 39. GET /nodemanagement/nextjob JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -2221,7 +2130,6 @@ body:
 | status | | string | a string message that lists the current state of the upgrade job. |
 | errorMessage | | string | a string message containing any possible error messages that occur during the job. |
 | workingDirectory | | string | the directory that the upgrade job will be reading and writing files to. |
-{: caption="Table 40. GET /nodemanagement/nextjob JSON response fields" caption-side="top"}
 
 **agentUpgradeInternal**:
 
@@ -2236,7 +2144,6 @@ body:
 | | softwareLatest | boolean | a Boolean value that designates if the agent software packages should stay up-to-date with the latest available version. |
 | | configLatest | boolean | a Boolean value that designates if the configuration file should stay up-to-date with the latest available version. |
 | | certLatest | boolean | a Boolean value that designates if the certificate should stay up-to-date with the latest available version. |
-{: caption="Table 41. GET /nodemanagement/nextjob JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -2269,7 +2176,6 @@ curl -s http://localhost:8510/nodemanagement/nextjob?type=agentUpgrade&ready=tru
   }
 }
 ```
-{: codeblock}
 
 ### **API:** GET  /nodemanagement/status
 
@@ -2305,7 +2211,6 @@ body:
 | status | | string | a string message that lists the current state of the upgrade job. |
 | errorMessage | | string | a string message containing any possible error messages that occur during the job. |
 | workingDirectory | | string | the directory that the upgrade job will be reading and writing files to. |
-{: caption="Table 42. GET /nodemanagement/status JSON response fields" caption-side="top"}
 
 **agentUpgradeInternal**:
 
@@ -2320,7 +2225,6 @@ body:
 | | softwareLatest | boolean | a Boolean value that designates if the agent software packages should stay up-to-date with the latest available version. |
 | | configLatest | boolean | a Boolean value that designates if the configuration file should stay up-to-date with the latest available version. |
 | | certLatest | boolean | a Boolean value that designates if the certificate should stay up-to-date with the latest available version. |
-{: caption="Table 43. GET /nodemanagement/status JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -2377,7 +2281,6 @@ curl -s http://localhost:8510/nodemanagement/status | jq '.'
   }
 }
 ```
-{: codeblock}
 
 ### **API:** GET  /nodemanagement/status/{nmpName}
 
@@ -2413,7 +2316,6 @@ body:
 | status | | string | a string message that lists the current state of the upgrade job. |
 | errorMessage | | string | a string message containing any possible error messages that occur during the job. |
 | workingDirectory | | string | the directory that the upgrade job will be reading and writing files to. |
-{: caption="Table 44. GET /nodemanagement/status/\{nmpname\} JSON response fields" caption-side="top"}
 
 **agentUpgradeInternal**:
 
@@ -2428,7 +2330,6 @@ body:
 | | softwareLatest | boolean | a Boolean value that designates if the agent software packages should stay up-to-date with the latest available version. |
 | | configLatest | boolean | a Boolean value that designates if the configuration file should stay up-to-date with the latest available version. |
 | | certLatest | boolean | a Boolean value that designates if the certificate should stay up-to-date with the latest available version. |
-{: caption="Table 45. GET /nodemanagement/status/\{nmpname\} JSON response fields" caption-side="top"}
 
 #### Example
 
@@ -2461,7 +2362,6 @@ curl -s http://localhost:8510/nodemanagement/status/sample-nmp | jq '.'
   }
 }
 ```
-{: codeblock}
 
 ### **API:** PUT  /nodemanagement/status/{nmpName}
 
@@ -2485,7 +2385,6 @@ body:
 | endTime | string | a RFC3339 timestamp designating when the upgrade job actually started. This field can only be updated if it has not been previously set and the status field is also changed to "successful". |
 | status | string | a string message that lists the current state of the upgrade job. |
 | errorMessage | string | a string message containing any possible error messages that occur during the job. This field can only be updated if the status field is also changed. |
-{: caption="Table 46. PUT /nodemanagement/status/\{nmpname\} JSON parameter fields" caption-side="top"}
 
 #### Response
 
@@ -2503,7 +2402,6 @@ curl -s -w "%{http_code}" -X PUT -H 'Content-Type: application/json' -d '{
   }
 }'  http://localhost:8510/nodemanagement/status/sample-nmp
 ```
-{: codeblock}
 
 ```bash
 curl -s -w "%{http_code}" -X PUT -H 'Content-Type: application/json' -d '{
@@ -2513,7 +2411,6 @@ curl -s -w "%{http_code}" -X PUT -H 'Content-Type: application/json' -d '{
   }
 }'  http://localhost:8510/nodemanagement/status/sample-nmp
 ```
-{: codeblock}
 
 ```bash
 curl -s -w "%{http_code}" -X PUT -H 'Content-Type: application/json' -d '{
@@ -2523,7 +2420,6 @@ curl -s -w "%{http_code}" -X PUT -H 'Content-Type: application/json' -d '{
   }
 }'  http://localhost:8510/nodemanagement/status/sample-nmp
 ```
-{: codeblock}
 
 ### **API:** PUT  /nodemanagement/reset
 
@@ -2542,7 +2438,6 @@ code:
 ```bash
 curl -s -w "%{http_code}" -X PUT -H 'Content-Type: application/json' http://localhost:8510/nodemanagement/reset
 ```
-{: codeblock}
 
 ### **API:** PUT  /nodemanagement/reset/{nmpName}
 
@@ -2563,4 +2458,3 @@ code:
 ```bash
 curl -s -w "%{http_code}" -X PUT -H 'Content-Type: application/json' http://localhost:8510/nodemanagement/reset/sample-nmp
 ```
-{: codeblock}

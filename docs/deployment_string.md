@@ -7,51 +7,36 @@ lastupdated: 2026-04-08
 nav_order: 3
 parent: Defining and deploying services
 grand_parent: Edge node agents (anax)
-has_children: false
-has_toc: false
 ---
 
-{:new_window: target="blank"}
-{:shortdesc: .shortdesc}
-{:screen: .screen}
-{:codeblock: .codeblock}
-{:pre: .pre}
-{:child: .link .ulchildlink}
-{:childlinks: .ullinks}
+# Open Horizon Deployment Strings
 
-# {{site.data.keyword.edge_notm}} Deployment Strings
-{: #deployment-strings}
-
-When defining services in the {{site.data.keyword.horizon}} Exchange, the deployment field defines how the service will be deployed. There are two deployment fields for a service, `deployment` and `clusterDeployment`. You can define either one or both depending on the type of the service you want it to be. The `deployment` field is used by an edge node which tells Horizon how the docker images should be deployed on the node. The `clusterDeployment` field is used by an Horizon agent running in a Kubernetes cluster. It tells Horizon how the application should be deployed in the Kubernetes cluster.
+When defining services in the Horizon Exchange, the deployment field defines how the service will be deployed. There are two deployment fields for a service, `deployment` and `clusterDeployment`. You can define either one or both depending on the type of the service you want it to be. The `deployment` field is used by an edge node which tells Horizon how the docker images should be deployed on the node. The `clusterDeployment` field is used by an Horizon agent running in a Kubernetes cluster. It tells Horizon how the application should be deployed in the Kubernetes cluster.
 This page documents what can be specified in the `deployment` and the `clusterDeployment` fields.
 
 ## Deployment String Format
-{: #deployment-format}
 
 The `deployment` and `clusterDeployment` strings are JSON which have been "stringified" (double quotes escaped, new lines removed, etc.). It should look like this:
 
 ```json
   "deployment": "{\"services\":{\"gps\":{\"image\":\"openhorizon/x86/gps:2.0.3\",\"privileged\":true,\"devices\":[\"/dev/bus/usb/001/001:/dev/bus/usb/001/001\"],\"network\":\"host\"}}}",
 ```
-{: codeblock}
 
 ```json
  "clusterDeployment": "{\"operatorYamlArchive\":\"H4sIAEu8lF4AA+1aX2/bNhDPcz4FkT4EGGZZsmxn0JuXZluxtjGcoHsMaIm2uVKiRlLO0mHffUfq..."
 ```
-{: codeblock}
 
  **Note**: You do not need to stringify the deployment strings if you use the `hzn` command to create the service in the exchange. However, if you use `curl` command to create the service, you must stringify it.
 
 ## Deployment string fields
-{: #deployment-fields}
 
-Because {{site.data.keyword.edge_notm}} uses the docker API to start the containers on an edge node, many of the fields that can be specified in the deployment string are similar to `docker run` options.
+Because Open Horizon uses the docker API to start the containers on an edge node, many of the fields that can be specified in the deployment string are similar to `docker run` options.
 
 - `services`: a list of docker images that are part of this service
-  - `<container-name>`: the name docker should give the container. Equivalent to the `docker run --name` flag. {{site.data.keyword.horizon}} will also define this as the hostname for the container on the docker network, so other containers in the same network can connect to it using this name.
-    - `image`: the docker image to be downloaded from the {{site.data.keyword.horizon}} image server. The same name:tag format as used for `docker pull`.
+  - `<container-name>`: the name docker should give the container. Equivalent to the `docker run --name` flag. Horizon will also define this as the hostname for the container on the docker network, so other containers in the same network can connect to it using this name.
+    - `image`: the docker image to be downloaded from the Horizon image server. The same name:tag format as used for `docker pull`.
     - `privileged`: `{true|false}` - set to true if the container needs privileged mode. When set to true, the service can only be deployed to nodes with property openhorizon.allowPrivileged set to true.
-    - `cap_add`: `["SYS_ADMIN"]` - grant an individual authority to the container. See [https://docs.docker.com/engine/reference/run/#runtime-privilege-and-linux-capabilities ](https://docs.docker.com/engine/reference/run/#runtime-privilege-and-linux-capabilities){:target="_blank"}{: .externalLink} for a list of capabilities that can be added.
+    - `cap_add`: `["SYS_ADMIN"]` - grant an individual authority to the container. See [https://docs.docker.com/engine/reference/run/#runtime-privilege-and-linux-capabilities ](https://docs.docker.com/engine/reference/run/#runtime-privilege-and-linux-capabilities) for a list of capabilities that can be added.
     - `environment`: `["FOO=bar","FOO2=bar2"]` - (deprecated) environment variables that should be set in the container.
     - `devices`: `["/dev/bus/usb/001/001:/dev/bus/usb/001/001",...]` - device files that should be made available to the container.
     - `binds`: `["/outside/container_path:/inside/container_path1:rw","docker_volume_name:/inside/container_path2:ro"...]` - directories from the host or docker volumes that should be bind mounted in the container. Equivalent to the `docker run --volume` flag. If the first field is not in the directory format, it will be treated as a docker volume. The directory or the docker volume will be created on the host if it does not exist when the containers starts. The last field is the mount options. `ro` means readonly, `rw` means read/write (default). To bind to directories that are only available to root on the host system, the container needs to have 'privileged' set to true.
@@ -71,16 +56,14 @@ Because {{site.data.keyword.edge_notm}} uses the docker API to start the contain
     - `ipc`: Sets the IPC mode for the container. Equivalent to the `docker run --ipc` flag. The accepted values are: `"", "none", "private", "shareable", "container:<name-or-id>", "host"`. If not specified, daemon default is used.
 
 ## clusterDeployment String Fields
-{: #clusterdeployment-fields}
 
-Because {{site.data.keyword.edge_notm}} uses operators to deploy the applications in a Kubernetes cluster, the `clusterDeployment` contains the contents of the operator yaml archive files.
+Because Open Horizon uses operators to deploy the applications in a Kubernetes cluster, the `clusterDeployment` contains the contents of the operator yaml archive files.
 
 - `operatorYamlArchive`: The content of the operator yaml archive files. These files are compressed (tarred and gzipped). And then the compressed content is converted to a base64 string.
 - `metadata`: A list of key-value paries. It is for internal use only. Do not put it in the `clusterDeployment` when publishing a service. 
 -  `mmsPVC`: `"mmsPVC": {"enable": true, "pvcSize": 20}` - enable persistent volume claim for the service to receive models deployed using the Model Management System (MMS) with the desired size in GB. Default size is 10GB
 
 ## Deployment String Examples
-{: #deployment-examples}
 
 This is a `deployment` string JSON example:
 
@@ -113,14 +96,12 @@ This is a `deployment` string JSON example:
   }
 }
 ```
-{: codeblock}
 
 When stringified, the above example would look like:
 
 ```json
 "deployment": "{\"services\":{\"gps\":{\"image\":\"openhorizon/x86/gps:2.0.3\",\"privileged\":true,\"devices\":[\"/dev/bus/usb/001/001:/dev/bus/usb/001/001\"],\"binds\":[\"/tmp/testdata:/tmp/mydata:ro\",\"myvolume1:/tmp/mydata2\"],\"tmpfs\":{\"/app\":\"\"},\"ports\":[{\"HostPort\":\"5200:6414/tcp\",\"HostIP\":\"0.0.0.0\"}]}}}"
 ```
-{: codeblock}
 
 A `clusterDeployment` string JSON would look like this when defining a service using `hzn` command:
 
@@ -133,11 +114,9 @@ A `clusterDeployment` string JSON would look like this when defining a service u
   }
 }
 ```
-{: codeblock}
 
 When the content is encoded and stringified, the above would look like:
 
 ```json
 "clusterDeployment": "{\"operatorYamlArchive\":\"H4sIAEu8lF4AA+1aX2/bNhDPcz4FkT4EGGZZsmxn0JuXZluxtjGcoHsMaIm2uVKiRlLO0mHffUfqjyVXkZLNcTCUvxeLR/J4vDse7yQ7w4ikjD8MT14OLuBi4ppfwP6vefb86Xji+ZOL6fjE9byRNz1BkxeUqUImFRYInQjOVde4vv7...\",\"mmsPVC\":{\"enable\":true,\"pvcSize\":20}}"
 ```
-{: codeblock}
