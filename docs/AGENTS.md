@@ -1,40 +1,34 @@
 # Documentation Publishing Workflow for the anax repository
 
-> **Last Updated:** January 2026
+## Source of Truth
 
-## Overview
+Edit documentation only in this repository:
 
-This document describes how documentation from the anax repository is automatically published to the Open Horizon website.
+- **`docs/`** — staged by the docs portal at `/docs/anax/docs/`
+- **`agent-install/README.md`** — staged by the docs portal as `/docs/anax/docs/overview.md`
 
-## Source Locations
+## Publishing (Pull-at-Build)
 
-- **docs/** folder → Published to: https://open-horizon.github.io/docs/anax/docs/
-- **agent-install/README.md** → Published to: https://open-horizon.github.io/docs/anax/docs/overview/
+The [open-horizon.github.io](https://github.com/open-horizon/open-horizon.github.io) MkDocs Material portal **pulls** this repository's `docs/` tree and `agent-install/README.md` at docs build time. This repository does **not** push docs back to `open-horizon.github.io`.
 
-## Automation Process
+Do **not** document or reintroduce push-based CopyDocs / `andstor/copycat-action` workflows (such as the retired `copydocs.yml` or `copyagentreadme.yml`).
 
-The documentation publishing workflow follows these steps:
+## YAML Front Matter Rules
 
-1. Changes are pushed to the master branch in the anax repository
-2. GitHub Actions trigger automatically:
-   - `copyagentreadme.yml` - Copies agent-install documentation
-   - `copydocs.yml` - Copies docs folder content
-3. Files are copied to the open-horizon.github.io repository
-4. A rebuild is triggered in the open-horizon.github.io repository
-5. Updated documentation is published to the website
+The portal builds the left navigation sidebar from front matter across first-party and staged child-repo pages:
 
-## GitHub Actions
+| Keep | Drop (unused by MkDocs / portal) |
+| --- | --- |
+| `title` (nav label) | `layout` |
+| `parent` (nav hierarchy) | `has_children` |
+| `nav_order` (nav order) | `has_toc` |
+| Optional: `description`, `copyright`, `years`, `lastupdated` | |
 
-The following GitHub Actions automate the documentation publishing process:
+Do **not** add `repo_url`, `repo_name`, `repo_stars`, or `repo_forks` in source files — the portal injects those at build time.
 
-- [copyagentreadme.yml](../.github/workflows/copyagentreadme.yml)
-- [copydocs.yml](../.github/workflows/copydocs.yml)
+## Markdown Guidelines
 
-## Troubleshooting
-
-If documentation updates don't appear on the website:
-
-- Check GitHub Actions status in both repositories (anax and open-horizon.github.io)
-- Verify changes were merged to the master branch
-- Allow 5-10 minutes for the full publishing pipeline to complete
-- Review the GitHub Actions logs for any error messages
+- Write plain, MkDocs Material–friendly Markdown.
+- Do **not** use Jekyll Liquid placeholders (e.g., `{{site.data.keyword.*}}`), Liquid tags (e.g., `{% include ... %}`, `{% raw %}`), or Kramdown attribute markers (e.g., `{: codeblock}`, `{: #id}`, `{:target="_blank"}`).
+- **Exception for custom heading IDs:** Where an existing custom heading ID differs from the slug MkDocs generates from the heading text (and other pages link to it, such as `managed_workloads/#edge-service-vars`), preserve the anchor with an explicit HTML anchor tag (for example, `<a id="edge-service-vars"></a>`) directly beside or above the heading.
+- Prefer relative links that work inside this repository's `docs/` tree.

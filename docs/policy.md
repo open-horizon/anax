@@ -3,35 +3,24 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Policy-based deployment
 description: Policy based deployment enables containerized workloads (services) to be deployed to edge nodes
-lastupdated: 2026-04-08
+lastupdated: '2026-12-30'
 nav_order: 1
 parent: Configuring policies
 grand_parent: Edge node agents (anax)
-has_children: false
-has_toc: false
 ---
 
-{:new_window: target="blank"}
-{:shortdesc: .shortdesc}
-{:screen: .screen}
-{:codeblock: .codeblock}
-{:pre: .pre}
-{:child: .link .ulchildlink}
-{:childlinks: .ullinks}
-
+<a id="policy-deployment"></a>
 # Policy based deployment
-{: #policy-deployment}
 
-The policy based deployment support in {{site.data.keyword.edge_notm}} enables containerized workloads (services) to be deployed to edge nodes that are running the {{site.data.keyword.edge_notm}} agent and which are registered to an {{site.data.keyword.edge_notm}} Management Hub.
-The deployment engine (implemented inside the {{site.data.keyword.edge_notm}} Agbot) uses policy to autonomously determine where services should be deployed, undeployed or re-deployed.
+The policy based deployment support in Open Horizon enables containerized workloads (services) to be deployed to edge nodes that are running the Open Horizon agent and which are registered to an Open Horizon Management Hub.
+The deployment engine (implemented inside the Open Horizon Agbot) uses policy to autonomously determine where services should be deployed, undeployed or re-deployed.
 As nodes, models, services and deployment policies are added, updated or removed from the management hub, the deployment engine will automatically react to the change.
 An adminstrator never has to interact directly with the deployment engine, it just works quietly in the background ensuring that the edge computing environment it is managing has services deployed where they should be.
 
-To accomplish this there are four kinds of policy in {{site.data.keyword.edge_notm}}; node policy, deployment policy, service policy, and model policy.
+To accomplish this there are four kinds of policy in Open Horizon; node policy, deployment policy, service policy, and model policy.
 Each kind of policy is composed of properties and constraints which are described in more detail in the [Properties and Constraints]](./properties_and_constraints.md) documentation.
 
 ## Node policy
-{: #node-policy}
 
 Policy can be attached to a node.
 The node owner can provide this at registration time, and it can be changed at any time directly on the node or centrally by a management hub administrator.
@@ -45,7 +34,6 @@ Each node has only one policy that contains all the properties and constraints t
 The JSON representation of node policy and details of how it is used are elaborated [here](./node_policy.md):
 
 ## Service policy
-{: #service-policy}
 
 Service policy is an optional feature.
 
@@ -66,17 +54,16 @@ The JSON representation of service policy contains properties and constraints as
  "constraints": []
 }
 ```
-{: codeblock}
 
+<a id="deploy-policy"></a>
 ## Deployment policy
-{: #deploy-policy}
 
 Deployment policy drives service deployment.
 Like the other policy types, it contains a set of properties and constraints, but it also contains other things.
 For example, it explicitly identifies a service to be deployed, and it can optionally contain configuration variable values, service rollback versions, and node health configuration information.
 The Deployment policy approach for configuration values is powerful because this operation can be performed centrally, with no need to connect directly to the edge node.
 
-Administrators create deployment policies, and the {{site.data.keyword.edge_notm}} deployment engine uses that policy to locate all of the nodes that match the defined constraints and deploys the specified service to those nodes.
+Administrators create deployment policies, and the Open Horizon deployment engine uses that policy to locate all of the nodes that match the defined constraints and deploys the specified service to those nodes.
 Service rollback versions instruct the deployment engine which service versions should be deployed if a higher version of the service fails to deploy.
 The node health configuration indicates how the deployment engine should gauge the health (heartbeats and management hub communication) of a node before determining if the node is out of policy.
 
@@ -86,10 +73,9 @@ The deployment engine merges service policy and deployment policy (by performing
 The JSON representation of deployment policy is more complex than node and service policy, as shown [here](./deployment_policy.md).
 
 ## Model policy
-{: #model-policy}
 
 Machine learning (ML)-based services require specific trained models to operate correctly.
-{{site.data.keyword.edge_notm}} provides the ability to deploy models independently from services.
+Open Horizon provides the ability to deploy models independently from services.
 In ML use cases, the model tends to be large and change more more often than the algorithmic code which uses the model to analyze data.
 Model policy enables the administrator to deploy specific models on the same, or a subset of, nodes where the services that use the mode have been placed.
 The purpose of model policy is to further narrow the set of nodes where a given service is deployed, which enables a subset of those nodes to receive a specific model object.

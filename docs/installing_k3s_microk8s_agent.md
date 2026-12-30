@@ -3,27 +3,16 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Installing the agent on K3s and MicroK8s edge clusters
 description: Documentation for installing the agent on K3s and MicroK8s edge clusters
-lastupdated: 2026-04-07
+lastupdated: '2026-12-30'
 nav_order: 2
 parent: Installing the agent on an edge cluster
 grand_parent: Edge node agents (anax)
-has_children: false
-has_toc: false
 ---
 
-{:new_window: target="blank"}
-{:shortdesc: .shortdesc}
-{:screen: .screen}
-{:codeblock: .codeblock}
-{:pre: .pre}
-{:child: .link .ulchildlink}
-{:childlinks: .ullinks}
-
+<a id="installing_k3s_microk8s_agent"></a>
 # Installing the agent on K3s and MicroK8s edge clusters
-{: #installing_k3s_microk8s_agent}
 
-This content describes how to install the {{site.data.keyword.ieam}} agent on [K3s ](https://k3s.io/){:target="_blank"}{: .externalLink} or [microk8s ](https://microk8s.io/){:target="_blank"}{: .externalLink}, lightweight and small Kubernetes clusters:
-{:shortdesc}
+This content describes how to install the Open Horizon agent on [K3s ](https://k3s.io/) or [microk8s ](https://microk8s.io/), lightweight and small Kubernetes clusters:
 
 ## Prerequisites
 
@@ -35,7 +24,7 @@ This content describes how to install the {{site.data.keyword.ieam}} agent on [K
 
 * Operating system must be modern Linux variant with 64-bit and systemd support
 
-**Note**: {{site.data.keyword.ieam}} cluster agent installation requires cluster admin access on the edge cluster. Additionally, the "jq" command-line JSON processor must be installed prior to running the agent install script.
+**Note**: Open Horizon cluster agent installation requires cluster admin access on the edge cluster. Additionally, the "jq" command-line JSON processor must be installed prior to running the agent install script.
 
 ## Procedure
 
@@ -49,11 +38,10 @@ This content describes how to install the {{site.data.keyword.ieam}} agent on [K
    export HZN_EXCHANGE_URL= # example http://open-horizon.lfedge.iol.unh.edu:3090/v1
    export HZN_FSS_CSSURL= # example http://open-horizon.lfedge.iol.unh.edu:9443/
    ```
-   {: codeblock}
 
 3. Copy the **agent-install.sh** script to your new edge cluster.
 
-4. The **agent-install.sh** script will store the {{site.data.keyword.ieam}} agent in the edge cluster image registry. Set the full image path (minus the tag) that should be used. For example:
+4. The **agent-install.sh** script will store the Open Horizon agent in the edge cluster image registry. Set the full image path (minus the tag) that should be used. For example:
 
    * On k3s:
 
@@ -61,16 +49,14 @@ This content describes how to install the {{site.data.keyword.ieam}} agent on [K
      REGISTRY_ENDPOINT=$(kubectl get service docker-registry-service | grep docker-registry-service | awk '{print $3;}'):5000
      export IMAGE_ON_EDGE_CLUSTER_REGISTRY=$REGISTRY_ENDPOINT/openhorizon-agent/amd64_anax_k8s
      ```
-     {: codeblock}
 
    * On microk8s:
 
      ```bash
      export IMAGE_ON_EDGE_CLUSTER_REGISTRY=localhost:32000/openhorizon-agent/amd64_anax_k8s
      ```
-     {: codeblock}
 
-   **Note**: The {{site.data.keyword.ieam}} agent image is stored in the local edge cluster registry because the edge cluster Kubernetes needs ongoing access to it, in case it needs to restart it or move it to another pod.
+   **Note**: The Open Horizon agent image is stored in the local edge cluster registry because the edge cluster Kubernetes needs ongoing access to it, in case it needs to restart it or move it to another pod.
 
 5. Instruct **agent-install.sh** to use the default storage class:
 
@@ -79,21 +65,18 @@ This content describes how to install the {{site.data.keyword.ieam}} agent on [K
      ```bash
      export EDGE_CLUSTER_STORAGE_CLASS=local-path
      ```
-     {: codeblock}
 
    * On microk8s:
 
      ```bash
      export EDGE_CLUSTER_STORAGE_CLASS=microk8s-hostpath
      ```
-     {: codeblock}
 
-6. Run **agent-install.sh** to get the necessary files from CSS (Cloud Sync Service), install and configure the {{site.data.keyword.horizon}} agent, and register your edge cluster with policy:
+6. Run **agent-install.sh** to get the necessary files from CSS (Cloud Sync Service), install and configure the Horizon agent, and register your edge cluster with policy:
 
    ```bash
    ./agent-install.sh -D cluster -i 'css:'
    ```
-   {: codeblock}
 
    **Notes**:
    * To see all of the available flags, run: **./agent-install.sh -h**
@@ -105,7 +88,6 @@ This content describes how to install the {{site.data.keyword.ieam}} agent on [K
    kubectl get namespaces
    kubectl -n openhorizon-agent get pods
    ```
-   {: codeblock}
 
 8. Usually, when an edge cluster is registered for policy, but does not have any user-specified node policy, none of the deployment policies deploy edge services to it. This is expected. Proceed to [Deploying services to your edge cluster](deploying_services_cluster.md) to set node policy so that an edge service will be deployed to this edge cluster.
 

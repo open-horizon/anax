@@ -3,27 +3,17 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Attributes for Horizon POST APIs
 description: Horizon Edge Services details
-lastupdated: 2026-12-27
+lastupdated: '2026-12-30'
 nav_order: 2
 parent: API Reference
 grand_parent: Edge node agents (anax)
-has_children: false
-has_toc: false
 ---
 
-{:new_window: target="blank"}
-{:shortdesc: .shortdesc}
-{:screen: .screen}
-{:codeblock: .codeblock}
-{:pre: .pre}
-{:child: .link .ulchildlink}
-{:childlinks: .ullinks}
-
-# {{site.data.keyword.horizon}} Attributes
-{: #attributes}
+<a id="attributes"></a>
+# Horizon Attributes
 
 This section contains the definition for each attribute that can be set on the [POST /attribute](./api.md#api-post-attribute) API or the [POST /service/config](./api.md#api-post-serviceconfig) API.
-Attributes are used to condition the behavior of the {{site.data.keyword.horizon_agent}} and services running on the agent.
+Attributes are used to condition the behavior of the Horizon agent and services running on the agent.
 
 The body of the attribute section always follows this format:
 
@@ -38,7 +28,6 @@ The body of the attribute section always follows this format:
     }
 }
 ```
-{: codeblock}
 
 The `type` field is a string that indicates which attribute you want to set.
 Valid values are:
@@ -53,16 +42,14 @@ Each attribute type is described below.
 
 | attribute | description |
 | --------- | ----------- |
-| `label` | a string that is displayed in the {{site.data.keyword.horizon}} user interface when working with this attribute. |
+| `label` | a string that is displayed in the Horizon user interface when working with this attribute. |
 | `publishable` | a Boolean that indicates whether or not the variables in the mapping section are published for the workload to see. |
-| `host_only` | a Boolean that indicates whether or not this attribute should be applied to the {{site.data.keyword.horizon_agent}} runtime, not to a specific service. |
+| `host_only` | a Boolean that indicates whether or not this attribute should be applied to the Horizon agent runtime, not to a specific service. |
 | `mappings` | is a map of variables and values that are specific to the type of the attribute.|
-{: caption="Table 1. Attribute field descriptions" caption-side="top"}
 
 If an attribute type has any specific variables to be set, they are described in the type's section below.
 
 ## <a name="uia"></a>UserInputAttributes
-{: #userinputattributes}
 
 This attribute sets user input variables from a service definition.
 Every service can define variables that the node user can configure.
@@ -95,7 +82,6 @@ Consider the service definition example containing the following userInputs sect
     }
 ]
 ```
-{: codeblock}
 
 The `test` variable has no default; it must be set through a UserInputAttributes attribute.
 The `testDefault` variable has a default, it can be optionally set by the same attribute.
@@ -119,10 +105,9 @@ For example:
     }
 }
 ```
-{: codeblock}
 
+<a id="authattributes"></a>
 ## <a name="httpsa"></a>HTTPSBasicAuthAttributes
-{: #authattributes}
 
 This attribute sets a host-wide basic auth user and password for HTTPS communication.
 The `url` variable sets the HTTP network domain and path to which this attribute applies.
@@ -151,12 +136,11 @@ For example:
     }
 }
 ```
-{: codeblock}
 
+<a id="regattributes"></a>
 ## <a name="bxa"></a>DockerRegistryAuthAttributes
-{: #regattributes}
 
-This attribute sets a container registry authentication user name and password or token that enables the {{site.data.keyword.horizon_agent}} to access a container registry when downloading images for services and workloads.
+This attribute sets a container registry authentication user name and password or token that enables the Horizon agent to access a container registry when downloading images for services and workloads.
 
 The value for `publishable` should be `false`.
 
@@ -217,10 +201,8 @@ For example:
     }
 }
 ```
-{: codeblock}
 
 ## <a name="ma"></a>MeteringAttributes
-{: #meteringattributes}
 
 This attribute configures how the service wants to be metered as part of an agreement.
 
@@ -260,15 +242,14 @@ For example, the service wants the agbot to grant two tokens per hour, and notif
     }
 }
 ```
-{: codeblock}
 
+<a id="protocolattributes"></a>
 ### <a name="agpa"></a>AgreementProtocolAttributes
-{: #protocolattributes}
 
 This attribute is used when a service has a specific requirement for an agreement protocol.
 An agreement protocol is a pre-defined mechanism for enabling two entities (a node and an agbot) to agree on which services and workloads to run.
-The {{site.data.keyword.horizon}} system supports one protocol; "Basic".
-By default, the {{site.data.keyword.horizon}} system uses the "Basic" protocol, which requires a TCP network only; therefore, use this attribute in advanced situations where more than one protocol is available.
+The Horizon system supports one protocol; "Basic".
+By default, the Horizon system uses the "Basic" protocol, which requires a TCP network only; therefore, use this attribute in advanced situations where more than one protocol is available.
 
 Agreement protocols are chosen by the agbot based on the order they appear in the node's service's attributes.
 
@@ -295,4 +276,3 @@ The `service_specs` specifies what services the attribute applies to. If the `ur
     }
 }
 ```
-{: codeblock}

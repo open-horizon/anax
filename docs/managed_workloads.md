@@ -3,36 +3,26 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Managing the lifecycle of services
 description: Creating service workload definitions
-lastupdated: 2026-04-08
+lastupdated: '2026-12-30'
 nav_order: 1
 parent: Defining and deploying services
 grand_parent: Edge node agents (anax)
-has_children: false
-has_toc: false
 ---
 
-{:new_window: target="blank"}
-{:shortdesc: .shortdesc}
-{:screen: .screen}
-{:codeblock: .codeblock}
-{:pre: .pre}
-{:child: .link .ulchildlink}
-{:childlinks: .ullinks}
+<a id="edge-services"></a>
+# Horizon Edge service details
 
-# {{site.data.keyword.horizon}} Edge service details
-{: #edge-services}
+Open Horizon manages the lifecycle, connectivity, and other features of services it launches on a device. This section is intended for developers creating Horizon service container workload definitions.
 
-{{site.data.keyword.edge_notm}} manages the lifecycle, connectivity, and other features of services it launches on a device. This section is intended for developers creating {{site.data.keyword.horizon}} service container workload definitions.
-
+<a id="edge-service-vars"></a>
 ## Service environment variables
-{: #edge-service-vars}
 
-{{site.data.keyword.horizon}} sets the following environment variables when starting a service container:
+Horizon sets the following environment variables when starting a service container:
 
 * `HZN_NODE_ID`: The unique identifier for the edge node.
 * `HZN_DEVICE_ID` (DEPRECATED): The unique identifier for the edge node.
 * `HZN_ORGANIZATION`: The organization the edge node is part of.
-* `HZN_EXCHANGE_URL`: The {{site.data.keyword.horizon}} Exchange being used by this edge node.
+* `HZN_EXCHANGE_URL`: The Horizon Exchange being used by this edge node.
 * `HZN_HOST_IPS`: The IP addresses configured on this edge node host.
 * `HZN_ARCH`: A machine architecture designation for the host device. (This is retrieved by the golang runtime using the function `runtime.GOARCH`).
 * `HZN_RAM`: The quantity of RAM (in MB) that the container is restricted to use.

@@ -3,16 +3,14 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Namespace scoping for cluster agents 
 description: Namespace scoping for cluster agents 
-lastupdated: 2026-04-20
+lastupdated: '2026-12-30'
 nav_order: 2
 parent: Advanced features
 grand_parent: Edge node agents (anax)
-has_children: false
-has_toc: false
 ---
 # Overview
 
-{{site.data.keyword.edge_notm}} supports two types of Edge cluster agents: cluster scope and namespace scope. 
+Open Horizon supports two types of Edge cluster agents: cluster scope and namespace scope. 
 
 - Cluster agent with **cluster scope** has permission to deploy and manage cluster service in all namespaces inside the Kubernetes cluster. Only one agent with cluster scope can be installed per Kubernetes cluster.
 

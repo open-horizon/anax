@@ -3,18 +3,16 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Deploying services to your edge cluster
 description: Documentation for Deploying services to an edge cluster
-lastupdated: 2026-04-07
+lastupdated: '2026-12-30'
 nav_order: 3
 parent: Installing the agent on an edge cluster
 grand_parent: Edge node agents (anax)
-has_children: false
-has_toc: false
 ---
 
 # Deploying services to your edge cluster
 
+<a id="deploying_services"></a>
 ## How to deploy services to an edge cluster
-{: #deploying_services}
 
 Setting node policy on this edge cluster can cause deployment policies to deploy edge services here. This content shows an example of doing that.
 
@@ -27,14 +25,12 @@ Setting node policy on this edge cluster can cause deployment policies to deploy
    END_ALIASES
    source ~/.bash_aliases
    ```
-   {: codeblock}
 
-2. Verify that your edge node is configured (registered with the {{site.data.keyword.ieam}} management hub):
+2. Verify that your edge node is configured (registered with the Open Horizon management hub):
 
    ```bash
    hzn node list
    ```
-   {: codeblock}
 
 3. To test your edge cluster agent, set your node policy with a property that deploys the example helloworld operator and service to this edge node:
 
@@ -52,7 +48,6 @@ Setting node policy on this edge cluster can cause deployment policies to deploy
    cat operator-example-node.policy.json | hzn policy update -f-
    hzn policy list
    ```
-   {: codeblock}
 
    **Note**:
    * Because the real **hzn** command is running inside the agent container, for any `hzn` commands that require an input file, you need to pipe the file into the command so its content will be transferred into the container.
@@ -63,7 +58,6 @@ Setting node policy on this edge cluster can cause deployment policies to deploy
    hzn agreement list
    kubectl -n openhorizon-agent get pods
    ```
-   {: codeblock}
 
 5. Using the pod IDs from the previous command, view the log of edge operator and service:
 
@@ -73,17 +67,15 @@ Setting node policy on this edge cluster can cause deployment policies to deploy
    kubectl -n openhorizon-agent logs -f <service-pod-id>
    # control-c to get out
    ```
-   {: codeblock}
 
 6. You can also view the environment variables that the agent passes to the edge service:
 
    ```bash
    kubectl -n openhorizon-agent exec -i <service-pod-id> -- env | grep HZN_
    ```
-   {: codeblock}
 
+<a id="changing_services"></a>
 ### Changing what services are deployed to your edge cluster
-{: #changing_services}
 
 * To change what services are deployed to your edge cluster, change the node policy:
 
@@ -91,7 +83,6 @@ Setting node policy on this edge cluster can cause deployment policies to deploy
   cat <new-node-policy>.json | hzn policy update -f-
   hzn policy list
   ```
-  {: codeblock}
 
    After a minute or two the new services will be deployed to this edge cluster.
 
@@ -101,7 +92,6 @@ Setting node policy on this edge cluster can cause deployment policies to deploy
   kubectl delete pod <pod-id> -n openhorizon-agent --force --grace-period=0
   pkill -fe <service-process>
   ```
-  {: codeblock}
 
 * If you want to use a pattern instead of a policy to run services on your edge cluster:
 
@@ -109,4 +99,3 @@ Setting node policy on this edge cluster can cause deployment policies to deploy
   hzn unregister -f
   hzn register -n $HZN_EXCHANGE_NODE_AUTH -p <pattern-name>
   ```
-  {: codeblock}

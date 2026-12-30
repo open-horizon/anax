@@ -3,23 +3,12 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Edge node agents (anax)
 description: Open Horizon Edge Node Agent Documentation
-lastupdated: 2026-08-21
+lastupdated: '2026-12-30'
 nav_order: 7
-has_children: True
-has_toc: False
-layout: page
 ---
 
-{:new_window: target="blank"}
-{:shortdesc: .shortdesc}
-{:screen: .screen}
-{:codeblock: .codeblock}
-{:pre: .pre}
-{:child: .link .ulchildlink}
-{:childlinks: .ullinks}
-
-# {{site.data.keyword.edge_notm}} Agent Documentation
-{: #anaxdocs}
+<a id="anaxdocs"></a>
+# Open Horizon Agent Documentation
 
 ## Installing edge clusters
 
@@ -31,7 +20,7 @@ Before you can install an agent, you must install and configure edge clusters fi
 
 ## Installing an agent on an edge cluster
 
-Install the {{site.data.keyword.edge_notm}} agent on edge clusters.
+Install the Open Horizon agent on edge clusters.
 
 * [Installing the agent on Red Hat OpenShift Container Platform Kubernetes edge cluster](installing_ocp_edge_cluster_agent.md)
 * [Installing the agent on K3s and MicroK8s edge clusters](installing_k3s_microk8s_agent.md)
@@ -45,7 +34,7 @@ Install the {{site.data.keyword.edge_notm}} agent on edge clusters.
 
 ## Configuring authentication
 
-Configure authentication methods for the anax agent to communicate with the {{site.data.keyword.edge_notm}} management hub.
+Configure authentication methods for the anax agent to communicate with the Open Horizon management hub.
 
 * [Authenticating to the management hub](authentication_overview.md)
 * [Managing secrets](secrets.md)
@@ -71,7 +60,7 @@ Define and deploy services to edge nodes and clusters.
 
 ## Upgrading agents automatically
 
-Automatic upgrade information for the {{site.data.keyword.edge_notm}} agent.
+Automatic upgrade information for the Open Horizon agent.
 
 * [Using NMPs to upgrade agents automatically](node_management_overview.md)
 * [Node management policies](node_management_policy.md)
@@ -80,15 +69,15 @@ Automatic upgrade information for the {{site.data.keyword.edge_notm}} agent.
 
 ## Advanced features
 
-Advanced features and configurations for the {{site.data.keyword.edge_notm}} agent.
+Advanced features and configurations for the Open Horizon agent.
 
 * [High Availability node groups](ha_groups.md)
 * [Multi-namespace for cluster agent](agent_in_multi_namespace.md)
 
 ## API Reference
 
-API documentation for the {{site.data.keyword.edge_notm}} agent.
+API documentation for the Open Horizon agent.
 
-* [{{site.data.keyword.horizon}} APIs](api.md)
-* [Attributes for {{site.data.keyword.horizon}} POST APIs](attributes.md)
+* [Horizon APIs](api.md)
+* [Attributes for Horizon POST APIs](attributes.md)
 * [Agreement Bot APIs](agreement_bot_api.md)

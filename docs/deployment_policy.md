@@ -3,26 +3,15 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: JSON fields of a deployment policy
 description: Description of Deployment policy json fields
-lastupdated: 2026-04-28
+lastupdated: '2026-12-30'
 nav_order: 2
 parent: Configuring policies
 grand_parent: Edge node agents (anax)
-has_children: false
-has_toc: false
 ---
 
-{:new_window: target="blank"}
-{:shortdesc: .shortdesc}
-{:screen: .screen}
-{:codeblock: .codeblock}
-{:pre: .pre}
-{:child: .link .ulchildlink}
-{:childlinks: .ullinks}
-
 # Deployment Policy
-{: #deployment-policy}
 
-The {{site.data.keyword.edge_notm}} policy based, autonomous deployment capability is described [here](./policy.md).
+The Open Horizon policy based, autonomous deployment capability is described [here](./policy.md).
 A deployment policy is just one aspect of the deployment capability, and is described here in detail.
 
 Use the `hzn exchange deployment new` command to generate an empty deployment policy.
@@ -42,7 +31,7 @@ Following are the fields in the JSON representation of a deployment policy:
   - `serviceVersions`: A list of versions of the service. At least one version must be specified.
     - `version`: One of the versions of the service in `name`. This is the same value as found in the `version` field [here](./service_def.md).
     - `priority`: The relative priority of deploying this version over another version in the list of service versions.
-      - `priority_value`: The priority value assigned to this version. Priority is expressed in human terms, where a lower ordinal value means higher priority. Priority values within the list are not required to be sequential, just unique within the list. When deploying a service, {{site.data.keyword.edge_notm}} will attempt to deploy the highest priority version first. If the service is not successfully started, the next highest version will be attempted.
+      - `priority_value`: The priority value assigned to this version. Priority is expressed in human terms, where a lower ordinal value means higher priority. Priority values within the list are not required to be sequential, just unique within the list. When deploying a service, Open Horizon will attempt to deploy the highest priority version first. If the service is not successfully started, the next highest version will be attempted.
       - `retries`: The number of times to retry starting a failed service.
       - `retry_durations`: The number of seconds (elapsed time) in which the indicated number of `retries` must occur before giving up and moving on to the next highest priority service version.
   - `nodeHealth`: For nodes that are expected to remain network connected to the management, these settings indicate how aggressive the Agbot should be in determining if a node is out of policy.
@@ -144,4 +133,3 @@ Both `2.3.0` and `2.3.1` versions of the services have a secret `ai_secret` defi
   ]
 }
 ```
-{: codeblock}
