@@ -3,17 +3,19 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Deployment Strings
 description: Description of deployment strings
-lastupdated: 2026-04-08
+lastupdated: '2026-12-30'
 nav_order: 3
 parent: Defining and deploying services
 grand_parent: Edge node agents (anax)
 ---
 
+<a id="deployment-strings"></a>
 # Open Horizon Deployment Strings
 
 When defining services in the Horizon Exchange, the deployment field defines how the service will be deployed. There are two deployment fields for a service, `deployment` and `clusterDeployment`. You can define either one or both depending on the type of the service you want it to be. The `deployment` field is used by an edge node which tells Horizon how the docker images should be deployed on the node. The `clusterDeployment` field is used by an Horizon agent running in a Kubernetes cluster. It tells Horizon how the application should be deployed in the Kubernetes cluster.
 This page documents what can be specified in the `deployment` and the `clusterDeployment` fields.
 
+<a id="deployment-format"></a>
 ## Deployment String Format
 
 The `deployment` and `clusterDeployment` strings are JSON which have been "stringified" (double quotes escaped, new lines removed, etc.). It should look like this:
@@ -28,6 +30,7 @@ The `deployment` and `clusterDeployment` strings are JSON which have been "strin
 
  **Note**: You do not need to stringify the deployment strings if you use the `hzn` command to create the service in the exchange. However, if you use `curl` command to create the service, you must stringify it.
 
+<a id="deployment-fields"></a>
 ## Deployment string fields
 
 Because Open Horizon uses the docker API to start the containers on an edge node, many of the fields that can be specified in the deployment string are similar to `docker run` options.
@@ -55,6 +58,7 @@ Because Open Horizon uses the docker API to start the containers on an edge node
     - `sysctls`: Sysctl settings are exposed by Kubernetes, allowing users to modify certain kernel parameters at runtime for namespaces within a container. The parameters cover various subsystems, such as: networking (common prefix: net.), kernel (common prefix: kernel.), virtual memory (common prefix: vm.), MDADM (common prefix: dev.). To get a list of all parameters, you can run: `sudo sysctl -a`
     - `ipc`: Sets the IPC mode for the container. Equivalent to the `docker run --ipc` flag. The accepted values are: `"", "none", "private", "shareable", "container:<name-or-id>", "host"`. If not specified, daemon default is used.
 
+<a id="clusterdeployment-fields"></a>
 ## clusterDeployment String Fields
 
 Because Open Horizon uses operators to deploy the applications in a Kubernetes cluster, the `clusterDeployment` contains the contents of the operator yaml archive files.
@@ -63,6 +67,7 @@ Because Open Horizon uses operators to deploy the applications in a Kubernetes c
 - `metadata`: A list of key-value paries. It is for internal use only. Do not put it in the `clusterDeployment` when publishing a service. 
 -  `mmsPVC`: `"mmsPVC": {"enable": true, "pvcSize": 20}` - enable persistent volume claim for the service to receive models deployed using the Model Management System (MMS) with the desired size in GB. Default size is 10GB
 
+<a id="deployment-examples"></a>
 ## Deployment String Examples
 
 This is a `deployment` string JSON example:

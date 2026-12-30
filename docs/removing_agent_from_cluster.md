@@ -3,12 +3,13 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Removing the agent from an edge cluster
 description: Documentation for Removing the agent from an edge cluster
-lastupdated: 2026-04-24
+lastupdated: '2026-12-30'
 nav_order: 5
 parent: Installing the agent on an edge cluster
 grand_parent: Edge node agents (anax)
 ---
 
+<a id="remove_agent"></a>
 # Removing the agent from an edge cluster
 
 To unregister an edge cluster and remove the Open Horizon agent from that cluster, perform these steps:

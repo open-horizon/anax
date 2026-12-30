@@ -3,7 +3,7 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: JSON representation of an NMP status
 description: JSON representation of an NMP status
-lastupdated: 2026-12-26
+lastupdated: '2026-12-30'
 nav_order: 2
 parent: Upgrading agents automatically
 grand_parent: Edge node agents (anax)
@@ -113,6 +113,7 @@ hzn exchange node management status <node-name>
 
 **Note**: The two commands in this section are for listing the status of a NMP as that status exists in the Exchange. To see the status that is stored on the node itself, see the section **Listing the local status of NMP currently stored in the Exchange** below.
 
+<a id="nmp-status-list-hub"></a>
 ## Listing the local status of NMP currently stored in the Exchange
 
 To list the local status of a NMP currently stored in the Exchange, use the following command:
@@ -129,6 +130,7 @@ The `nmp-name` argument is optional and lets the user list a single NMP. This is
 
 **Note**: The command in this section are for listing the status of a NMP as that status exists in the node's local database. To see the status that is stored in the Exchange, see the section **Listing the Exchange status of NMP currently stored in the Exchange** below.
 
+<a id="nmp-reset"></a>
 ## Resetting an previously completed NMP
 
 Resetting a NMP stored in the Exchange can only be performed by the **org admin** (as well as root).

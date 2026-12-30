@@ -3,15 +3,17 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Authenticating to the management hub
 description: Overview of available authentication mechanisms
-lastupdated: 2026-10-22
+lastupdated: '2026-12-30'
 nav_order: 5
 parent: Edge node agents (anax)
 ---
 
+<a id="overview-authentication"></a>
 # Authenticating to the management hub
 
 There are two ways a user can authenticate in order to run CLI commands: with a username and password, or with an API key.
 
+<a id="user-pw-auth"></a>
 ## User/password authentication
 
 An org administrator can create additional users in the same organization. The password is set when the user is created. The syntax for creating a new user is
@@ -28,6 +30,7 @@ export HZN_ORG_ID=<your_org>
 hzn exchange status
 ```
 
+<a id="apikey-auth"></a>
 ## API key authentication
 
 Once a user is created, an API key can be created for that user by an org admin or by the user itself. The API key can then be used for subsequent authentication to the management hub.

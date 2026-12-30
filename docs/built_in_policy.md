@@ -3,12 +3,13 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Built-in policy properties
 description: Built in Policy Properties
-lastupdated: 2026-04-08
+lastupdated: '2026-12-30'
 nav_order: 3
 parent: Configuring policies
 grand_parent: Edge node agents (anax)
 ---
 
+<a id="builtin"></a>
 # Policy properties
 
 Built-in property names can be used in policies.
@@ -16,6 +17,7 @@ See [Properties and Constraints](./properties_and_constraints.md) for an explana
 For the node properties, the agent will introspect the node for the values of those properties.
 The user-defined policies (deployment policy, model policy, service policy) need to add constraints on these properties if needed.
 
+<a id="builtin-props"></a>
 ## Built-in properties
 
 ### Built-in node policy properties

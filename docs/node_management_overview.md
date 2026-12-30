@@ -3,14 +3,16 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Using NMPs to upgrade agents automatically
 description: Automatic agent upgrade using policy based node management
-lastupdated: 2026-12-26
+lastupdated: '2026-12-30'
 nav_order: 4
 parent: Upgrading agents automatically
 grand_parent: Edge node agents (anax)
 ---
 
+<a id="overview-nmp"></a>
 # Using NMPs to upgrade agents automatically
 
+<a id="auto-agent-upgrade"></a>
 ## Automatic agent upgrade
 
 Automatic agent upgrade is a policy-based node management feature that allows an org admin to create node management policies that deploy upgrade jobs to nodes and manages them autonomously. This allows the admin to ensure that all the nodes in the system are using the intended versions.

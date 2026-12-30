@@ -3,16 +3,18 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Managing the lifecycle of services
 description: Creating service workload definitions
-lastupdated: 2026-04-08
+lastupdated: '2026-12-30'
 nav_order: 1
 parent: Defining and deploying services
 grand_parent: Edge node agents (anax)
 ---
 
+<a id="edge-services"></a>
 # Horizon Edge service details
 
 Open Horizon manages the lifecycle, connectivity, and other features of services it launches on a device. This section is intended for developers creating Horizon service container workload definitions.
 
+<a id="edge-service-vars"></a>
 ## Service environment variables
 
 Horizon sets the following environment variables when starting a service container:

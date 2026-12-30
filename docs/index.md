@@ -3,10 +3,11 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Edge node agents (anax)
 description: Open Horizon Edge Node Agent Documentation
-lastupdated: 2026-08-21
+lastupdated: '2026-12-30'
 nav_order: 7
 ---
 
+<a id="anaxdocs"></a>
 # Open Horizon Agent Documentation
 
 ## Installing edge clusters

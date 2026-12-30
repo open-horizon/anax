@@ -3,14 +3,16 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Node management policies
 description: Automatic agent upgrade using policy based node management
-lastupdated: 2026-12-26
+lastupdated: '2026-12-30'
 nav_order: 3
 parent: Upgrading agents automatically
 grand_parent: Edge node agents (anax)
 ---
 
+<a id="nmp-policy"></a>
 # Node management policy
 
+<a id="nmp-overview"></a>
 ## Overview
 
 The Open Horizon policy based, autonomous node management capability is described [here](./node_management_overview.md).
@@ -19,6 +21,7 @@ A Node Management Policy (NMP) is used to define management jobs that run autono
 
 Use the `hzn exchange nmp new` command to generate an empty NMP.
 
+<a id="nmp-definition"></a>
 ## Definition
 
 Following are the fields in the JSON representation of a NMP:

@@ -3,12 +3,13 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Policy-based deployment
 description: Policy based deployment enables containerized workloads (services) to be deployed to edge nodes
-lastupdated: 2026-04-08
+lastupdated: '2026-12-30'
 nav_order: 1
 parent: Configuring policies
 grand_parent: Edge node agents (anax)
 ---
 
+<a id="policy-deployment"></a>
 # Policy based deployment
 
 The policy based deployment support in Open Horizon enables containerized workloads (services) to be deployed to edge nodes that are running the Open Horizon agent and which are registered to an Open Horizon Management Hub.
@@ -54,6 +55,7 @@ The JSON representation of service policy contains properties and constraints as
 }
 ```
 
+<a id="deploy-policy"></a>
 ## Deployment policy
 
 Deployment policy drives service deployment.

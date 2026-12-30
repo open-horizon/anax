@@ -3,11 +3,12 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Installing an agent in a container
 description: Installing an agent in a container
-lastupdated: 2026-10-22
+lastupdated: '2026-12-30'
 nav_order: 4
 parent: Edge node agents (anax)
 ---
 
+<a id="container-agent"></a>
 # Starting the Horizon agent in a container on Linux or macOS
 
 There are several techniques to start the agent in a container providing different levels of ease and flexibility.
@@ -16,6 +17,7 @@ There are several techniques to start the agent in a container providing differe
 * Option 2 - If you have already installed the Horizon CLI package, it installed a `horizon-container` script onto your system that can be used to start the anax in container.
 * Option 3 - Manually start the docker container with custom parameters.
 
+<a id="container-prereqs"></a>
 ## Prerequisites
 
 Docker or Podman needs to be installed on the host device. Review [instructions on installing Docker on Linux ](https://docs.docker.com/engine/install/) or the [instructions on installing Podman on Linux ](https://podman.io/getting-started/installation). macOS users might require a Docker Desktop license, if necessary, and install Docker on your device. For more information, see the [Docker installation for Mac ](https://docs.docker.com/docker-for-mac/install/) documentation. Alternatively, Podman can also be used on macOS.
@@ -46,6 +48,7 @@ Arguments:
 
 Use these docker run instructions to start the agent in a container, which provides more control over details than that allowed by the horizon-container script or agent-install.sh script.
 
+<a id="container-start"></a>
 ### Starting the agent
 
 1. Before starting the container, create a configuration file for the agent. The configuration file should include the following:

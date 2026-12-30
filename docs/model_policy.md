@@ -3,12 +3,13 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Model objects
 description: Model Policies deploy application metadata objects to edge nodes
-lastupdated: 2026-04-08
+lastupdated: '2026-12-30'
 nav_order: 6
 parent: Configuring policies
 grand_parent: Edge node agents (anax)
 ---
 
+<a id="model-objects"></a>
 # Model object
 
 Model objects in Open Horizon are the metadata representation of application metadata objects.

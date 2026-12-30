@@ -3,7 +3,7 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Node policies
 description: Every registered node has a node policy.
-lastupdated: 2026-04-08
+lastupdated: '2026-12-30'
 nav_order: 5
 parent: Configuring policies
 grand_parent: Edge node agents (anax)

@@ -3,7 +3,7 @@ copyright: Contributors to the Open Horizon project
 years: 2026
 title: API Reference
 description: API Reference for Open Horizon agent
-lastupdated: 2026-10-22
+lastupdated: '2026-12-30'
 nav_order: 10
 parent: Edge node agents (anax)
 ---

@@ -3,12 +3,13 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Installing the agent on Red Hat OpenShift Container Platform Kubernetes edge cluster
 description: Documentation for installing the agent on OpenShift edge clusters
-lastupdated: 2026-08-21
+lastupdated: '2026-12-30'
 nav_order: 1
 parent: Installing the agent on an edge cluster
 grand_parent: Edge node agents (anax)
 ---
 
+<a id="installing_ocp_edge_cluster_agent"></a>
 # Installing the agent on a Red Hat OpenShift Container Platform Kubernetes edge cluster
 
 This content describes how to install the Open Horizon agent on your OpenShift Container Platform edge cluster. Follow these steps on a host that has admin access to your edge cluster:

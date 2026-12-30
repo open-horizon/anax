@@ -3,7 +3,7 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: JSON fields of a deployment policy
 description: Description of Deployment policy json fields
-lastupdated: 2026-04-28
+lastupdated: '2026-12-30'
 nav_order: 2
 parent: Configuring policies
 grand_parent: Edge node agents (anax)

@@ -3,12 +3,13 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Attributes for Horizon POST APIs
 description: Horizon Edge Services details
-lastupdated: 2026-12-27
+lastupdated: '2026-12-30'
 nav_order: 2
 parent: API Reference
 grand_parent: Edge node agents (anax)
 ---
 
+<a id="attributes"></a>
 # Horizon Attributes
 
 This section contains the definition for each attribute that can be set on the [POST /attribute](./api.md#api-post-attribute) API or the [POST /service/config](./api.md#api-post-serviceconfig) API.
@@ -105,6 +106,7 @@ For example:
 }
 ```
 
+<a id="authattributes"></a>
 ## <a name="httpsa"></a>HTTPSBasicAuthAttributes
 
 This attribute sets a host-wide basic auth user and password for HTTPS communication.
@@ -135,6 +137,7 @@ For example:
 }
 ```
 
+<a id="regattributes"></a>
 ## <a name="bxa"></a>DockerRegistryAuthAttributes
 
 This attribute sets a container registry authentication user name and password or token that enables the Horizon agent to access a container registry when downloading images for services and workloads.
@@ -240,6 +243,7 @@ For example, the service wants the agbot to grant two tokens per hour, and notif
 }
 ```
 
+<a id="protocolattributes"></a>
 ### <a name="agpa"></a>AgreementProtocolAttributes
 
 This attribute is used when a service has a specific requirement for an agreement protocol.

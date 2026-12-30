@@ -3,7 +3,7 @@ copyright: Contributors to the Open Horizon project
 years: 2026
 title: Upgrading agents automatically
 description: Upgrading agents automatically
-lastupdated: 2026-10-22
+lastupdated: '2026-12-30'
 nav_order: 8
 parent: Edge node agents (anax)
 ---

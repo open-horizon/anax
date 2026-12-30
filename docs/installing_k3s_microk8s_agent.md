@@ -3,12 +3,13 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Installing the agent on K3s and MicroK8s edge clusters
 description: Documentation for installing the agent on K3s and MicroK8s edge clusters
-lastupdated: 2026-04-07
+lastupdated: '2026-12-30'
 nav_order: 2
 parent: Installing the agent on an edge cluster
 grand_parent: Edge node agents (anax)
 ---
 
+<a id="installing_k3s_microk8s_agent"></a>
 # Installing the agent on K3s and MicroK8s edge clusters
 
 This content describes how to install the Open Horizon agent on [K3s ](https://k3s.io/) or [microk8s ](https://microk8s.io/), lightweight and small Kubernetes clusters:

@@ -3,12 +3,13 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: JSON representation of an upgrade manifest
 description: JSON representation of an upgrade manifest
-lastupdated: 2026-12-26
+lastupdated: '2026-12-30'
 nav_order: 1
 parent: Upgrading agents automatically
 grand_parent: Edge node agents (anax)
 ---
 
+<a id="upgrade-manifests"></a>
 # Automatic agent upgrade manifests
 
 ## Overview
@@ -23,6 +24,7 @@ Here is a video showing the agent auto-upgrade feature:
 <iframe src="https://www.youtube.com/embed/f0emDR9AIGg" title="YouTube video" width="560" height="315" loading="lazy" allowfullscreen></iframe>
 </div>
 
+<a id="manifest-def"></a>
 ## Definition
 
 Following are the fields in the JSON representation of a manifest:
@@ -37,6 +39,7 @@ Following are the fields in the JSON representation of a manifest:
   * `files`: A list of agent configuration files stored in the Management Hub (typically only one is specified). Use the command 'hzn nodemanagement agentfiles list -t agent_config_files' to retrieve a list of available files.
   * `version`: This field specifies the version to use for all the configurations specified in the `files` section. Specify `latest` to get the most recent version.
 
+<a id="manifest-example"></a>
 ## Example
 
 The following is an example of a manifest json file. This would be a common case for a user who wants to upgrade Debian-based agents. In the `softwareUpgrade` section, the files include the agent-install.sh script and the Horizon agent software packages. The agent-install.sh script is not always necessary to include unless there was a change to the file.  The Horizon agent software package includes the `horizon` and `horizon-cli` packages for an amd64 Debian-based agent. The version is set to 2.30.0, which means that only this version will be searched for in the Management Hub. If this version does not exist for both files, then the upgrade job will fail, so it is important to make sure and run the `hzn nodemanagement agentfiles` set of commands to check filenames and versioning. Similarly, the `certificateUpgrade` and `configurationUpgrade` sections define the most common case for certificate and config upgrades. Typically, an agent will want to keep up-to-date with the latest cert and config so that it can connect to the Management Hub, but there are cases where the filename or version is different than what is displayed in the json example.
@@ -65,6 +68,7 @@ The following is an example of a manifest json file. This would be a common case
 }
 ```
 
+<a id="manifest-add"></a>
 ## Adding a manifest to the Management Hub
 
 Adding a manifest to the Management Hub can only be performed by the **org admin** or the root user.
@@ -85,6 +89,7 @@ When a manifest is added to the Management Hub, the files and versions are compa
 
 To obtain a list of files and versions, run: `hzn nm agentfiles list`.
 
+<a id="manifest-list"></a>
 ## Listing manifests currently stored in the Management Hub
 
 To list all the manifests that exist in the Management Hub, run the following command:
@@ -99,6 +104,7 @@ hzn nm manifest list
 * `--id, -i`: The name of a specific manifest. This flag is required when using the `--long` flag described below
 * `--long, -l`: Display the contents of the manifest specified using the `--type` and `--id` flags.
 
+<a id="manifest-remove"></a>
 ## Removing a manifest from the Management Hub
 
 Removing a manifest from the Management Hub can only be performed by the **org admin** or root user.

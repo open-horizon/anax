@@ -1,7 +1,7 @@
 ---
 copyright: Contributors to the Open Horizon project
 years: 2019 - 2026
-lastupdated: 2026-12-26
+lastupdated: '2026-12-30'
 title: Installing an agent on an edge device
 description: Instructions and flags used by the agent-install script
 parent: Edge node agents (anax)

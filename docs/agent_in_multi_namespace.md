@@ -3,7 +3,7 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Namespace scoping for cluster agents 
 description: Namespace scoping for cluster agents 
-lastupdated: 2026-04-20
+lastupdated: '2026-12-30'
 nav_order: 2
 parent: Advanced features
 grand_parent: Edge node agents (anax)

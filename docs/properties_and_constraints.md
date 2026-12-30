@@ -3,12 +3,13 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Policy properties and constraints
 description: Policy Properties and constraints
-lastupdated: 2026-04-08
+lastupdated: '2026-12-30'
 nav_order: 4
 parent: Configuring policies
 grand_parent: Edge node agents (anax)
 ---
 
+<a id="policy-props"></a>
 # Policy properties and constraints
 
 Services are deployed to edge nodes by either:

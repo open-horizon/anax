@@ -30,4 +30,5 @@ Do **not** add `repo_url`, `repo_name`, `repo_stars`, or `repo_forks` in source 
 
 - Write plain, MkDocs Material–friendly Markdown.
 - Do **not** use Jekyll Liquid placeholders (e.g., `{{site.data.keyword.*}}`), Liquid tags (e.g., `{% include ... %}`, `{% raw %}`), or Kramdown attribute markers (e.g., `{: codeblock}`, `{: #id}`, `{:target="_blank"}`).
+- **Exception for custom heading IDs:** Where an existing custom heading ID differs from the slug MkDocs generates from the heading text (and other pages link to it, such as `managed_workloads/#edge-service-vars`), preserve the anchor with an explicit HTML anchor tag (for example, `<a id="edge-service-vars"></a>`) directly beside or above the heading.
 - Prefer relative links that work inside this repository's `docs/` tree.

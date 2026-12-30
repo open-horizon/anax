@@ -3,12 +3,13 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Horizon APIs
 description: Horizon APIs
-lastupdated: 2026-04-08
+lastupdated: '2026-12-30'
 nav_order: 1
 parent: API Reference
 grand_parent: Edge node agents (anax)
 ---
 
+<a id="agent-apis"></a>
 # Horizon APIs
 
 This document contains the Horizon REST APIs for the Horizon agent running on an edge node. The output of the APIs is in JSON compact format. To get a better view, you can use the JSONView extension in your web browser or use the `jq` command from the command line interface. For example:

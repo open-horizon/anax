@@ -3,7 +3,7 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Service Definition
 description: Description of Service definition JSON fields
-lastupdated: 2026-04-08
+lastupdated: '2026-12-30'
 nav_order: 2
 parent: Defining and deploying services
 grand_parent: Edge node agents (anax)

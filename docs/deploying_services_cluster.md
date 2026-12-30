@@ -3,7 +3,7 @@ copyright: Contributors to the Open Horizon project
 years: 2022 - 2026
 title: Deploying services to your edge cluster
 description: Documentation for Deploying services to an edge cluster
-lastupdated: 2026-04-07
+lastupdated: '2026-12-30'
 nav_order: 3
 parent: Installing the agent on an edge cluster
 grand_parent: Edge node agents (anax)
@@ -11,6 +11,7 @@ grand_parent: Edge node agents (anax)
 
 # Deploying services to your edge cluster
 
+<a id="deploying_services"></a>
 ## How to deploy services to an edge cluster
 
 Setting node policy on this edge cluster can cause deployment policies to deploy edge services here. This content shows an example of doing that.
@@ -73,6 +74,7 @@ Setting node policy on this edge cluster can cause deployment policies to deploy
    kubectl -n openhorizon-agent exec -i <service-pod-id> -- env | grep HZN_
    ```
 
+<a id="changing_services"></a>
 ### Changing what services are deployed to your edge cluster
 
 * To change what services are deployed to your edge cluster, change the node policy:
